@@ -13,6 +13,7 @@ export interface TuiHelpModalProps {
   closeLabel: string;
   shortcuts: HelpShortcutItem[];
   banner?: ReactNode;
+  bannerText?: string;
   className?: string;
   onClose: () => void;
 }
@@ -26,6 +27,7 @@ export function TuiHelpModal({
   closeLabel,
   shortcuts,
   banner,
+  bannerText,
   className,
   onClose,
 }: TuiHelpModalProps) {
@@ -43,6 +45,11 @@ export function TuiHelpModal({
       }
     >
       {banner && <div style={{ marginBottom: 12 }}>{banner}</div>}
+      {!banner && bannerText && (
+        <div className="tui-ascii-wrap">
+          <pre className="tui-ascii-banner">{bannerText}</pre>
+        </div>
+      )}
       <div className="tui-help-grid">
         {shortcuts.map((item) => (
           <div key={`${item.key}-${item.description}`} className="tui-help-row">

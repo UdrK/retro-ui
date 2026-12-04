@@ -7,7 +7,7 @@ export interface TuiProgressBarProps {
 }
 
 /**
- * ASCII block progress bar (`[████░░░░] 50%`).
+ * Pixel-aligned retro block progress bar (`[████████░░░░] 50%`).
  */
 export function TuiProgressBar({
   value,
@@ -19,7 +19,6 @@ export function TuiProgressBar({
   const safeMax = max <= 0 ? 100 : max;
   const ratio = Math.min(1, Math.max(0, value / safeMax));
   const filled = Math.round(ratio * width);
-  const empty = Math.max(0, width - filled);
   const percent = Math.round(ratio * 100);
 
   return (
@@ -30,9 +29,17 @@ export function TuiProgressBar({
       aria-valuemin={0}
       aria-valuemax={safeMax}
     >
-      <span>
-        [{'█'.repeat(filled)}
-        {'░'.repeat(empty)}]
+      <span className="tui-progress-wrap">
+        <span>[</span>
+        <span className="tui-progress-track" aria-hidden="true">
+          {Array.from({ length: width }, (_, i) => (
+            <span
+              key={i}
+              className={`tui-progress-cell ${i < filled ? 'is-filled' : ''}`.trim()}
+            />
+          ))}
+        </span>
+        <span>]</span>
       </span>
       {showPercent && <span>{percent}%</span>}
     </span>

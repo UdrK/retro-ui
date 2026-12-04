@@ -28,8 +28,17 @@ export type { TuiPanelProps } from './components/TuiPanel';
 export { TuiProgressBar } from './components/TuiProgressBar';
 export type { TuiProgressBarProps } from './components/TuiProgressBar';
 
+export { TuiSidebar } from './components/TuiSidebar';
+export type { TuiNavItem, TuiSidebarProps } from './components/TuiSidebar';
+
+export { TuiTable } from './components/TuiTable';
+export type { TuiTableProps } from './components/TuiTable';
+
 export { TuiTabs } from './components/TuiTabs';
 export type { TuiTabOption, TuiTabsProps } from './components/TuiTabs';
+
+export { TuiThemeSelector } from './components/TuiThemeSelector';
+export type { TuiThemeSelectorProps } from './components/TuiThemeSelector';
 
 export { TuiWindow } from './components/TuiWindow';
 export type { TuiWindowProps } from './components/TuiWindow';
