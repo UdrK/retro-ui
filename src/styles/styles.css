@@ -554,7 +554,7 @@ body {
   text-transform: uppercase;
 }
 
-.tui-table tbody tr:hover {
+.tui-table tbody tr:not(.tui-table-empty-row):hover {
   background-color: var(--theme-active-bg);
 }
 

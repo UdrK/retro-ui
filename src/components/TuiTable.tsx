@@ -16,10 +16,6 @@ export function TuiTable({
   emptyText = 'NO DATA',
   className = '',
 }: TuiTableProps) {
-  if (rows.length === 0) {
-    return <div className="tui-table-empty">{emptyText}</div>;
-  }
-
   return (
     <div className={`tui-table-wrap ${className}`.trim()}>
       <table className="tui-table">
@@ -31,13 +27,21 @@ export function TuiTable({
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, rIdx) => (
-            <tr key={rIdx}>
-              {row.map((cell, cIdx) => (
-                <td key={cIdx}>{cell}</td>
-              ))}
+          {rows.length === 0 ? (
+            <tr className="tui-table-empty-row">
+              <td colSpan={Math.max(headers.length, 1)} className="tui-table-empty">
+                {emptyText}
+              </td>
             </tr>
-          ))}
+          ) : (
+            rows.map((row, rIdx) => (
+              <tr key={rIdx}>
+                {row.map((cell, cIdx) => (
+                  <td key={cIdx}>{cell}</td>
+                ))}
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>
