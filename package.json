@@ -22,19 +22,20 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
-    "ladle": "ladle serve",
-    "ladle:build": "ladle build"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@ladle/react": "^5.1.1",
+    "@storybook/react-vite": "^11.0.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "storybook": "^11.0.2",
     "tsup": "^8.3.5",
     "typescript": "^5.7.3"
   }

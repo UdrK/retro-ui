@@ -1,8 +1,13 @@
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { useTheme } from '../hooks/useTheme';
 import { TuiThemeSelector } from './TuiThemeSelector';
 
-export const Default: Story = () => {
+export default {
+  title: 'Components/TuiThemeSelector',
+  component: TuiThemeSelector,
+} satisfies Meta<typeof TuiThemeSelector>;
+
+export const Default: StoryFn = () => {
   const { theme, setTheme } = useTheme();
 
   return (

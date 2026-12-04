@@ -1,9 +1,14 @@
 import { useState } from 'react';
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiButton } from './TuiButton';
 import { TuiModal } from './TuiModal';
 
-export const Default: Story = () => {
+export default {
+  title: 'Components/TuiModal',
+  component: TuiModal,
+} satisfies Meta<typeof TuiModal>;
+
+export const Default: StoryFn = () => {
   const [open, setOpen] = useState(true);
 
   return (

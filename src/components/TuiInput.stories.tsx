@@ -1,8 +1,13 @@
 import { useState } from 'react';
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiInput, type TuiInputProps } from './TuiInput';
 
-export const Default: Story = () => {
+export default {
+  title: 'Components/TuiInput',
+  component: TuiInput,
+} satisfies Meta<typeof TuiInput>;
+
+export const Default: StoryFn = () => {
   const [value, setValue] = useState('');
 
   return (
@@ -18,7 +23,7 @@ export const Default: Story = () => {
   );
 };
 
-export const Interactive: Story<TuiInputProps> = (args) => (
+export const Interactive: StoryFn<TuiInputProps> = (args) => (
   <div style={{ maxWidth: 420 }}>
     <TuiInput {...args} />
   </div>

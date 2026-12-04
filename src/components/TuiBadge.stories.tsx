@@ -1,7 +1,12 @@
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiBadge, type TuiBadgeProps } from './TuiBadge';
 
-export const Variants: Story = () => (
+export default {
+  title: 'Components/TuiBadge',
+  component: TuiBadge,
+} satisfies Meta<typeof TuiBadge>;
+
+export const Variants: StoryFn = () => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
     <TuiBadge variant="default">DEFAULT</TuiBadge>
     <TuiBadge variant="accent">ACCENT</TuiBadge>
@@ -10,7 +15,7 @@ export const Variants: Story = () => (
   </div>
 );
 
-export const Interactive: Story<TuiBadgeProps> = (args) => (
+export const Interactive: StoryFn<TuiBadgeProps> = (args) => (
   <TuiBadge {...args} />
 );
 

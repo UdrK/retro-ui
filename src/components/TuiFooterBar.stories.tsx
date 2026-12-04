@@ -1,8 +1,13 @@
 import { useState } from 'react';
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiFooterBar } from './TuiFooterBar';
 
-export const Default: Story = () => {
+export default {
+  title: 'Components/TuiFooterBar',
+  component: TuiFooterBar,
+} satisfies Meta<typeof TuiFooterBar>;
+
+export const Default: StoryFn = () => {
   const [activeId, setActiveId] = useState('files');
 
   return (

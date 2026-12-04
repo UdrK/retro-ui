@@ -1,7 +1,12 @@
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiProgressBar, type TuiProgressBarProps } from './TuiProgressBar';
 
-export const States: Story = () => (
+export default {
+  title: 'Components/TuiProgressBar',
+  component: TuiProgressBar,
+} satisfies Meta<typeof TuiProgressBar>;
+
+export const States: StoryFn = () => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
     <TuiProgressBar value={0} />
     <TuiProgressBar value={35} />
@@ -10,7 +15,7 @@ export const States: Story = () => (
   </div>
 );
 
-export const Interactive: Story<TuiProgressBarProps> = (args) => (
+export const Interactive: StoryFn<TuiProgressBarProps> = (args) => (
   <TuiProgressBar {...args} />
 );
 

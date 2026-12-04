@@ -1,8 +1,13 @@
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiButton } from './TuiButton';
 import { TuiWindow, type TuiWindowProps } from './TuiWindow';
 
-export const Basic: Story = () => (
+export default {
+  title: 'Components/TuiWindow',
+  component: TuiWindow,
+} satisfies Meta<typeof TuiWindow>;
+
+export const Basic: StoryFn = () => (
   <TuiWindow
     title="System Monitor"
     badge="ONLINE"
@@ -26,7 +31,7 @@ export const Basic: Story = () => (
   </TuiWindow>
 );
 
-export const Interactive: Story<Omit<TuiWindowProps, 'children'>> = (args) => (
+export const Interactive: StoryFn<Omit<TuiWindowProps, 'children'>> = (args) => (
   <TuiWindow {...args}>
     <p style={{ margin: 0 }}>
       Edit title, badge, hotkey, and footer props from the Ladle Controls panel.

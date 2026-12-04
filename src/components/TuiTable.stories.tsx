@@ -1,8 +1,13 @@
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiBadge } from './TuiBadge';
 import { TuiTable } from './TuiTable';
 
-export const WithData: Story = () => (
+export default {
+  title: 'Components/TuiTable',
+  component: TuiTable,
+} satisfies Meta<typeof TuiTable>;
+
+export const WithData: StoryFn = () => (
   <TuiTable
     headers={['PID', 'PROCESS', 'CPU', 'STATUS']}
     rows={[
@@ -13,7 +18,7 @@ export const WithData: Story = () => (
   />
 );
 
-export const Empty: Story = () => (
+export const Empty: StoryFn = () => (
   <TuiTable
     headers={['PID', 'PROCESS', 'STATUS']}
     rows={[]}

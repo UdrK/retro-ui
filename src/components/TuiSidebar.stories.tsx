@@ -1,8 +1,13 @@
 import { useState } from 'react';
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiSidebar } from './TuiSidebar';
 
-export const Default: Story = () => {
+export default {
+  title: 'Components/TuiSidebar',
+  component: TuiSidebar,
+} satisfies Meta<typeof TuiSidebar>;
+
+export const Default: StoryFn = () => {
   const [active, setActive] = useState('dashboard');
 
   return (

@@ -1,9 +1,9 @@
-import type { GlobalProvider } from '@ladle/react';
+import type { Preview } from '@storybook/react-vite';
 import { TuiButton } from '../src/components/TuiButton';
 import { availableThemes, useTheme } from '../src/hooks/useTheme';
 import '../src/styles/styles.css';
 
-export const Provider: GlobalProvider = ({ children }) => {
+function RetroThemeDecorator({ Story }: { Story: () => React.JSX.Element }) {
   const { theme, setTheme } = useTheme();
 
   return (
@@ -41,7 +41,16 @@ export const Provider: GlobalProvider = ({ children }) => {
           </TuiButton>
         ))}
       </div>
-      {children}
+      <Story />
     </div>
   );
+}
+
+const preview: Preview = {
+  decorators: [(Story) => <RetroThemeDecorator Story={Story} />],
+  parameters: {
+    layout: 'fullscreen',
+  },
 };
+
+export default preview;

@@ -1,7 +1,12 @@
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiButton, type TuiButtonProps } from './TuiButton';
 
-export const Variants: Story = () => (
+export default {
+  title: 'Components/TuiButton',
+  component: TuiButton,
+} satisfies Meta<typeof TuiButton>;
+
+export const Variants: StoryFn = () => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
     <TuiButton variant="default">Default</TuiButton>
     <TuiButton variant="accent">Accent</TuiButton>
@@ -11,7 +16,7 @@ export const Variants: Story = () => (
   </div>
 );
 
-export const WithHotkeys: Story = () => (
+export const WithHotkeys: StoryFn = () => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
     <TuiButton hotkey="F1">Help</TuiButton>
     <TuiButton variant="accent" hotkey="F2">
@@ -26,7 +31,7 @@ export const WithHotkeys: Story = () => (
   </div>
 );
 
-export const Interactive: Story<TuiButtonProps> = (args) => (
+export const Interactive: StoryFn<TuiButtonProps> = (args) => (
   <TuiButton {...args} />
 );
 

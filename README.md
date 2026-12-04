@@ -43,16 +43,16 @@ export function App() {
 }
 ```
 
-## Component Showcase (Ladle)
+## Component Showcase (Storybook)
 
-Browse and test all components and retro themes (`cyan`, `green`, `amber`, `win98`) locally using [Ladle](https://ladle.dev/) (`devDependency` only, excluded from the published package):
+Browse and test all components and retro themes (`cyan`, `green`, `amber`, `win98`) in the live [GitHub Pages Storybook](https://udrk.github.io/retro-ui/) or locally using [Storybook](https://storybook.js.org/) (`devDependency` only, excluded from the published package):
 
 ```bash
-npm run ladle        # start local Ladle dev server (default: http://localhost:61000)
-npm run ladle:build  # build static showcase into build/
+npm run storybook        # start local Storybook dev server (http://localhost:6006)
+npm run build-storybook  # build static showcase into storybook-static/
 ```
 
-Stories live alongside each component in `src/components/*.stories.tsx`, with a global theme bar configured in `.ladle/components.tsx`.
+Stories live alongside each component in `src/components/*.stories.tsx`, with a global theme bar configured in `.storybook/preview.tsx`.
 
 ## Local Development & Publishing
 

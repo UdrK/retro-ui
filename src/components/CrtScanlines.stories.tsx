@@ -1,8 +1,13 @@
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { CrtScanlines, type CrtScanlinesProps } from './CrtScanlines';
 import { TuiPanel } from './TuiPanel';
 
-export const Default: Story<CrtScanlinesProps> = (args) => (
+export default {
+  title: 'Components/CrtScanlines',
+  component: CrtScanlines,
+} satisfies Meta<typeof CrtScanlines>;
+
+export const Default: StoryFn<CrtScanlinesProps> = (args) => (
   <>
     <CrtScanlines {...args} />
     <TuiPanel title="CRT DISPLAY">

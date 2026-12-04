@@ -1,8 +1,13 @@
 import { useState } from 'react';
-import type { Story } from '@ladle/react';
+import type { Meta, StoryFn } from '@storybook/react-vite';
 import { TuiTabs } from './TuiTabs';
 
-export const Default: Story = () => {
+export default {
+  title: 'Components/TuiTabs',
+  component: TuiTabs,
+} satisfies Meta<typeof TuiTabs>;
+
+export const Default: StoryFn = () => {
   const [tab, setTab] = useState('overview');
 
   return (
