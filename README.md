@@ -43,6 +43,17 @@ export function App() {
 }
 ```
 
+## Component Showcase (Ladle)
+
+Browse and test all components and retro themes (`cyan`, `green`, `amber`, `win98`) locally using [Ladle](https://ladle.dev/) (`devDependency` only, excluded from the published package):
+
+```bash
+npm run ladle        # start local Ladle dev server (default: http://localhost:61000)
+npm run ladle:build  # build static showcase into build/
+```
+
+Stories live alongside each component in `src/components/*.stories.tsx`, with a global theme bar configured in `.ladle/components.tsx`.
+
 ## Local Development & Publishing
 
 ```bash
