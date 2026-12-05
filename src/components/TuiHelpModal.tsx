@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { TuiAsciiArt } from './TuiAsciiArt';
 import { TuiButton } from './TuiButton';
 import { TuiModal } from './TuiModal';
 
@@ -45,11 +46,7 @@ export function TuiHelpModal({
       }
     >
       {banner && <div style={{ marginBottom: 12 }}>{banner}</div>}
-      {!banner && bannerText && (
-        <div className="tui-ascii-wrap">
-          <pre className="tui-ascii-banner">{bannerText}</pre>
-        </div>
-      )}
+      {!banner && bannerText && <TuiAsciiArt>{bannerText}</TuiAsciiArt>}
       <div className="tui-help-grid">
         {shortcuts.map((item) => (
           <div key={`${item.key}-${item.description}`} className="tui-help-row">

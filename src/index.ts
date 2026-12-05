@@ -1,6 +1,9 @@
 export { CrtScanlines } from './components/CrtScanlines';
 export type { CrtScanlinesProps } from './components/CrtScanlines';
 
+export { TuiAsciiArt } from './components/TuiAsciiArt';
+export type { TuiAsciiArtProps } from './components/TuiAsciiArt';
+
 export { TuiBadge } from './components/TuiBadge';
 export type { TuiBadgeProps, TuiBadgeVariant } from './components/TuiBadge';
 
