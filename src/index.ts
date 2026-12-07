@@ -25,6 +25,9 @@ export type { HelpShortcutItem, TuiHelpModalProps } from './components/TuiHelpMo
 export { TuiInput } from './components/TuiInput';
 export type { TuiInputProps } from './components/TuiInput';
 
+export { TuiLoader } from './components/TuiLoader';
+export type { TuiLoaderProps, TuiLoaderStep } from './components/TuiLoader';
+
 export { TuiModal } from './components/TuiModal';
 export type { TuiModalProps } from './components/TuiModal';
 
