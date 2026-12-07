@@ -34,6 +34,9 @@ export type { TuiPanelProps } from './components/TuiPanel';
 export { TuiProgressBar } from './components/TuiProgressBar';
 export type { TuiProgressBarProps } from './components/TuiProgressBar';
 
+export { TuiSelect } from './components/TuiSelect';
+export type { TuiSelectOption, TuiSelectProps } from './components/TuiSelect';
+
 export { TuiSidebar } from './components/TuiSidebar';
 export type { TuiNavItem, TuiSidebarProps } from './components/TuiSidebar';
 
