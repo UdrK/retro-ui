@@ -369,6 +369,15 @@ body {
   color: var(--theme-accent-contrast);
 }
 
+.tui-btn--accent .tui-fkey-badge {
+  background-color: var(--theme-accent-contrast);
+  color: var(--theme-accent);
+}
+
+.tui-btn--accent:hover:not(:disabled) .tui-fkey-badge {
+  color: var(--theme-accent-hover);
+}
+
 .tui-btn--danger {
   border-color: var(--theme-danger);
   color: var(--theme-danger);
