@@ -895,6 +895,12 @@ body {
   }
 }
 
+@media (min-width: 768px) {
+  .tui-sidebar-backdrop {
+    display: none;
+  }
+}
+
 .tui-ascii-wrap {
   display: flex;
   justify-content: center;
