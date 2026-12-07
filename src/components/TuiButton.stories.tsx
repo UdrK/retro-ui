@@ -12,6 +12,7 @@ export const Variants: StoryFn = () => (
     <TuiButton variant="accent">Accent</TuiButton>
     <TuiButton variant="danger">Danger</TuiButton>
     <TuiButton variant="ghost">Ghost</TuiButton>
+    <TuiButton size="sm">Compact</TuiButton>
     <TuiButton disabled>Disabled</TuiButton>
   </div>
 );

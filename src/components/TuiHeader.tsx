@@ -13,9 +13,9 @@ export interface TuiHeaderProps {
 export function TuiHeader({ left, center, right, className = '' }: TuiHeaderProps) {
   return (
     <header className={`tui-header ${className}`.trim()}>
-      <div>{left}</div>
-      {center && <div>{center}</div>}
-      <div>{right}</div>
+      <div className="tui-header-slot tui-header-left">{left}</div>
+      {center && <div className="tui-header-slot tui-header-center">{center}</div>}
+      <div className="tui-header-slot tui-header-right">{right}</div>
     </header>
   );
 }

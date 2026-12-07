@@ -8,7 +8,10 @@ export { TuiBadge } from './components/TuiBadge';
 export type { TuiBadgeProps, TuiBadgeVariant } from './components/TuiBadge';
 
 export { TuiButton } from './components/TuiButton';
-export type { TuiButtonProps, TuiButtonVariant } from './components/TuiButton';
+export type { TuiButtonProps, TuiButtonSize, TuiButtonVariant } from './components/TuiButton';
+
+export { TuiClock } from './components/TuiClock';
+export type { TuiClockProps } from './components/TuiClock';
 
 export { TuiFooterBar } from './components/TuiFooterBar';
 export type { FooterKeyItem, TuiFooterBarProps } from './components/TuiFooterBar';

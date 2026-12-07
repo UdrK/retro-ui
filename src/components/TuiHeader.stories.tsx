@@ -1,5 +1,6 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
-import { TuiBadge } from './TuiBadge';
+import { TuiButton } from './TuiButton';
+import { TuiClock } from './TuiClock';
 import { TuiHeader } from './TuiHeader';
 
 export default {
@@ -9,8 +10,21 @@ export default {
 
 export const Default: StoryFn = () => (
   <TuiHeader
-    left={<strong>RETRO-BBS // NODE 01</strong>}
-    center={<span style={{ color: 'var(--theme-muted)' }}>14.4K BAUD</span>}
-    right={<TuiBadge variant="success">CONNECTED</TuiBadge>}
+    left={
+      <div className="tui-header-group">
+        <span className="tui-header-brand">┌─[ RETRO-BBS ]</span>
+        <span className="tui-header-meta">──[ NODE: ONLINE ]──</span>
+      </div>
+    }
+    center={<span className="tui-header-title">14.4K BAUD WORKSTATION</span>}
+    right={
+      <div className="tui-header-group">
+        <TuiClock />
+        <TuiButton variant="accent" hotkey="F1">
+          HELP
+        </TuiButton>
+        <span className="tui-header-corner">─┐</span>
+      </div>
+    }
   />
 );

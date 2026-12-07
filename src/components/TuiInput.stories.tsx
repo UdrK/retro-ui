@@ -15,6 +15,7 @@ export const Default: StoryFn = () => {
       <TuiInput
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        onClear={() => setValue('')}
         placeholder="Enter command..."
       />
       <TuiInput prompt="C:\>" defaultValue="dir /w" />
