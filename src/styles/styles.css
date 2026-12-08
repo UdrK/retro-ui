@@ -66,7 +66,7 @@
   --theme-accent-hover: #00cc52;
   --theme-accent-contrast: #000000;
   --theme-highlight: #ffff33;
-  --theme-success: #00ff66;
+  --theme-success: #00d8ff;
   --theme-danger: #ff4444;
   --theme-active-bg: #0d3815;
   --theme-header-bg: #051809;
@@ -109,7 +109,7 @@
   --theme-bg: #008080;
   --theme-surface: #ffffff;
   --theme-panel: #c0c0c0;
-  --theme-card: #ffffff;
+  --theme-card: #ececec;
   --theme-fg: #000000;
   --theme-muted: #555555;
   --theme-text: #000000;
@@ -121,10 +121,10 @@
   --theme-accent: #000080;
   --theme-accent-hover: #1084d0;
   --theme-accent-contrast: #ffffff;
-  --theme-highlight: #ffff00;
+  --theme-highlight: #8a4b00;
   --theme-success: #008000;
   --theme-danger: #800000;
-  --theme-active-bg: #000080;
+  --theme-active-bg: #d0d8e8;
   --theme-header-bg: #000080;
   --theme-header-fg: #ffffff;
   --theme-badge-bg: #ffffff;
