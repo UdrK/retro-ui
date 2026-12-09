@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type ThemeName = 'cyan' | 'green' | 'amber' | 'win98';
+export type ThemeName = 'cyan' | 'green' | 'amber' | 'ops';
 
 export interface ThemeOption {
   id: ThemeName;
@@ -12,7 +12,7 @@ export const availableThemes: ThemeOption[] = [
   { id: 'cyan', name: 'Cyber Cyan (BBS)', tag: 'CYAN' },
   { id: 'green', name: 'Phosphor CRT (VT220)', tag: 'GREEN' },
   { id: 'amber', name: 'Amber CRT (Hercules)', tag: 'AMBER' },
-  { id: 'win98', name: 'Windows 98 Classic', tag: 'WIN98' },
+  { id: 'ops', name: 'Ops Telemetry (CRT)', tag: 'OPS' },
 ];
 
 const THEME_EVENT = 'retro-ui:theme-change';

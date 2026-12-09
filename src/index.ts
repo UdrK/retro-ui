@@ -1,5 +1,8 @@
 export { CrtScanlines } from './components/CrtScanlines';
-export type { CrtScanlinesProps } from './components/CrtScanlines';
+export type { CrtScanlinesIntensity, CrtScanlinesProps } from './components/CrtScanlines';
+
+export { TuiAlertBanner } from './components/TuiAlertBanner';
+export type { TuiAlertBannerProps, TuiAlertVariant } from './components/TuiAlertBanner';
 
 export { TuiAsciiArt } from './components/TuiAsciiArt';
 export type { TuiAsciiArtProps } from './components/TuiAsciiArt';
@@ -16,6 +19,13 @@ export type { TuiClockProps } from './components/TuiClock';
 export { TuiFooterBar } from './components/TuiFooterBar';
 export type { FooterKeyItem, TuiFooterBarProps } from './components/TuiFooterBar';
 
+export { TuiGuardedButton } from './components/TuiGuardedButton';
+export type {
+  TuiGuardedButtonProps,
+  TuiGuardedButtonTone,
+  TuiGuardedButtonVariant,
+} from './components/TuiGuardedButton';
+
 export { TuiHeader } from './components/TuiHeader';
 export type { TuiHeaderProps } from './components/TuiHeader';
 
@@ -28,20 +38,43 @@ export type { TuiInputProps } from './components/TuiInput';
 export { TuiLoader } from './components/TuiLoader';
 export type { TuiLoaderProps, TuiLoaderStep } from './components/TuiLoader';
 
+export { TuiLogFeed } from './components/TuiLogFeed';
+export type { TuiLogEntry, TuiLogFeedProps, TuiLogLevel } from './components/TuiLogFeed';
+
 export { TuiModal } from './components/TuiModal';
 export type { TuiModalProps } from './components/TuiModal';
 
 export { TuiPanel } from './components/TuiPanel';
-export type { TuiPanelProps } from './components/TuiPanel';
+export type { TuiPanelProps, TuiPanelVariant } from './components/TuiPanel';
 
 export { TuiProgressBar } from './components/TuiProgressBar';
-export type { TuiProgressBarProps } from './components/TuiProgressBar';
+export type { TuiProgressBarProps, TuiProgressBarVariant } from './components/TuiProgressBar';
+
+export { TuiSegmentDisplay } from './components/TuiSegmentDisplay';
+export type {
+  TuiSegmentColor,
+  TuiSegmentDisplayProps,
+  TuiSegmentSize,
+} from './components/TuiSegmentDisplay';
 
 export { TuiSelect } from './components/TuiSelect';
 export type { TuiSelectOption, TuiSelectProps } from './components/TuiSelect';
 
 export { TuiSidebar } from './components/TuiSidebar';
 export type { TuiNavItem, TuiSidebarProps } from './components/TuiSidebar';
+
+export { TuiSparkline } from './components/TuiSparkline';
+export type { TuiSparklineProps, TuiSparklineVariant } from './components/TuiSparkline';
+
+export { TuiSpecList } from './components/TuiSpecList';
+export type { TuiSpecItem, TuiSpecListProps } from './components/TuiSpecList';
+
+export { TuiStatusMatrix } from './components/TuiStatusMatrix';
+export type {
+  TuiMatrixItem,
+  TuiMatrixStatus,
+  TuiStatusMatrixProps,
+} from './components/TuiStatusMatrix';
 
 export { TuiTable } from './components/TuiTable';
 export type { TuiTableProps } from './components/TuiTable';
@@ -52,8 +85,25 @@ export type { TuiTabOption, TuiTabsProps } from './components/TuiTabs';
 export { TuiThemeSelector } from './components/TuiThemeSelector';
 export type { TuiThemeSelectorProps } from './components/TuiThemeSelector';
 
+export { TuiThresholdBar } from './components/TuiThresholdBar';
+export type {
+  TuiThresholdBarProps,
+  TuiThresholdLevel,
+  TuiThresholdMarker,
+} from './components/TuiThresholdBar';
+
+export { TuiToast } from './components/TuiToast';
+export type {
+  TuiToastPosition,
+  TuiToastProps,
+  TuiToastVariant,
+} from './components/TuiToast';
+
+export { TuiToggle } from './components/TuiToggle';
+export type { TuiToggleProps } from './components/TuiToggle';
+
 export { TuiWindow } from './components/TuiWindow';
-export type { TuiWindowProps } from './components/TuiWindow';
+export type { TuiWindowProps, TuiWindowVariant } from './components/TuiWindow';
 
 export { useHotkeys } from './hooks/useHotkeys';
 export type { HotkeyBinding } from './hooks/useHotkeys';

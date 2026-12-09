@@ -15,6 +15,14 @@ export const States: StoryFn = () => (
   </div>
 );
 
+export const SegmentedThresholds: StoryFn = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+    <TuiProgressBar value={45} width={24} variant="segmented" />
+    <TuiProgressBar value={76} width={24} variant="segmented" />
+    <TuiProgressBar value={95} width={24} variant="segmented" />
+  </div>
+);
+
 export const Interactive: StoryFn<TuiProgressBarProps> = (args) => (
   <TuiProgressBar {...args} />
 );
@@ -24,4 +32,12 @@ Interactive.args = {
   max: 100,
   width: 20,
   showPercent: true,
+  variant: 'default',
+};
+
+Interactive.argTypes = {
+  variant: {
+    options: ['default', 'segmented'],
+    control: { type: 'select' },
+  },
 };

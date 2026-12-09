@@ -11,7 +11,9 @@ export const Variants: StoryFn = () => (
     <TuiBadge variant="default">DEFAULT</TuiBadge>
     <TuiBadge variant="accent">ACCENT</TuiBadge>
     <TuiBadge variant="success">ONLINE</TuiBadge>
+    <TuiBadge variant="warning">CAUTION</TuiBadge>
     <TuiBadge variant="danger">ERROR</TuiBadge>
+    <TuiBadge variant="hazard">REFUSED</TuiBadge>
   </div>
 );
 
@@ -26,7 +28,7 @@ Interactive.args = {
 
 Interactive.argTypes = {
   variant: {
-    options: ['default', 'accent', 'success', 'danger'],
+    options: ['default', 'accent', 'success', 'warning', 'danger', 'hazard'],
     control: { type: 'select' },
   },
 };

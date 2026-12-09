@@ -1,10 +1,10 @@
 # @udrk/retro-ui
 
-Minimalist retro BBS / TUI / CRT / Windows 98 React component library and CSS theme tokens.
+Minimalist retro BBS / TUI / CRT React component library and CSS theme tokens.
 
 ```text
-┌──[ @UDRK/RETRO-UI ]──────────────────────────[ v0.1.0 ]──┐
-│  > Themes: cyan | green | amber | win98                  │
+┌──[ @UDRK/RETRO-UI ]──────────────────────────[ v1.0.0 ]──┐
+│  > Themes: cyan | green | amber | ops                    │
 │  > Zero runtime dependencies (React peerDependency only) │
 │  > Keyboard-first hooks & i18n-agnostic props            │
 └──────────────────────────────────────────────[ OK ]──────┘
@@ -12,7 +12,7 @@ Minimalist retro BBS / TUI / CRT / Windows 98 React component library and CSS th
 
 ## Key Features
 
-- **Canonical `--theme-*` CSS Tokens**: Instant theme swapping via `[data-theme="..."]` (`cyan`, `green`, `amber`, `win98`).
+- **Canonical `--theme-*` CSS Tokens**: Instant theme swapping via `[data-theme="..."]` (`cyan`, `green`, `amber`, `ops`).
 - **TUI Primitives**: `TuiWindow`, `TuiPanel`, `TuiHeader`, `TuiFooterBar`, `TuiModal`, `TuiHelpModal`.
 - **Retro Controls**: `TuiButton`, `TuiInput`, `TuiTabs`, `TuiBadge`, `TuiProgressBar`, `CrtScanlines`.
 - **Keyboard-First Hooks**: `useTheme` and `useHotkeys` (ignores inputs/textareas automatically).
@@ -45,7 +45,7 @@ export function App() {
 
 ## Component Showcase (Storybook)
 
-Browse and test all components and retro themes (`cyan`, `green`, `amber`, `win98`) in the live [GitHub Pages Storybook](https://udrk.github.io/retro-ui/) or locally using [Storybook](https://storybook.js.org/) (`devDependency` only, excluded from the published package):
+Browse and test all components and retro themes (`cyan`, `green`, `amber`, `ops`) in the live [GitHub Pages Storybook](https://udrk.github.io/retro-ui/) or locally using [Storybook](https://storybook.js.org/) (`devDependency` only, excluded from the published package):
 
 ```bash
 npm run storybook        # start local Storybook dev server (http://localhost:6006)

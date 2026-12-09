@@ -10,9 +10,9 @@ export default {
 export const Default: StoryFn<CrtScanlinesProps> = (args) => (
   <>
     <CrtScanlines {...args} />
-    <TuiPanel title="CRT DISPLAY">
+    <TuiPanel title="CRT DISPLAY" variant="telemetry">
       <p style={{ margin: 0 }}>
-        Toggle <code>enabled</code> in the Controls panel to preview the fixed scanline overlay.
+        Toggle <code>enabled</code> and <code>intensity</code> in the Controls panel to preview the CRT scanlines overlay.
       </p>
     </TuiPanel>
   </>
@@ -20,4 +20,12 @@ export const Default: StoryFn<CrtScanlinesProps> = (args) => (
 
 Default.args = {
   enabled: true,
+  intensity: 'medium',
+};
+
+Default.argTypes = {
+  intensity: {
+    options: ['subtle', 'medium', 'heavy'],
+    control: { type: 'select' },
+  },
 };

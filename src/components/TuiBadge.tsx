@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react';
 
-export type TuiBadgeVariant = 'default' | 'accent' | 'success' | 'danger';
+export type TuiBadgeVariant =
+  | 'default'
+  | 'accent'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'hazard';
 
 export interface TuiBadgeProps {
   variant?: TuiBadgeVariant;
@@ -12,7 +18,9 @@ const VARIANT_CLASS: Record<TuiBadgeVariant, string> = {
   default: '',
   accent: 'tui-badge--accent',
   success: 'tui-badge--success',
+  warning: 'tui-badge--warning',
   danger: 'tui-badge--danger',
+  hazard: 'tui-badge--hazard',
 };
 
 /**

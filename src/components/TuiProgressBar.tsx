@@ -1,9 +1,19 @@
+export type TuiProgressBarVariant = 'default' | 'segmented';
+
 export interface TuiProgressBarProps {
   value: number;
   max?: number;
   width?: number;
   showPercent?: boolean;
+  variant?: TuiProgressBarVariant;
   className?: string;
+}
+
+function getSegmentZoneClass(index: number, width: number): string {
+  const posRatio = (index + 1) / width;
+  if (posRatio > 0.85) return 'is-danger';
+  if (posRatio > 0.6) return 'is-warn';
+  return 'is-ok';
 }
 
 /**
@@ -14,6 +24,7 @@ export function TuiProgressBar({
   max = 100,
   width = 20,
   showPercent = true,
+  variant = 'default',
   className = '',
 }: TuiProgressBarProps) {
   const safeMax = max <= 0 ? 100 : max;
@@ -23,7 +34,7 @@ export function TuiProgressBar({
 
   return (
     <span
-      className={`tui-progress ${className}`.trim()}
+      className={`tui-progress ${variant === 'segmented' ? 'tui-progress--segmented' : ''} ${className}`.trim()}
       role="progressbar"
       aria-valuenow={value}
       aria-valuemin={0}
@@ -32,12 +43,19 @@ export function TuiProgressBar({
       <span className="tui-progress-wrap">
         <span>[</span>
         <span className="tui-progress-track" aria-hidden="true">
-          {Array.from({ length: width }, (_, i) => (
-            <span
-              key={i}
-              className={`tui-progress-cell ${i < filled ? 'is-filled' : ''}`.trim()}
-            />
-          ))}
+          {Array.from({ length: width }, (_, i) => {
+            const isFilled = i < filled;
+            const zoneClass =
+              isFilled && variant === 'segmented'
+                ? getSegmentZoneClass(i, width)
+                : '';
+            return (
+              <span
+                key={i}
+                className={`tui-progress-cell ${isFilled ? 'is-filled' : ''} ${zoneClass}`.trim()}
+              />
+            );
+          })}
         </span>
         <span>]</span>
       </span>

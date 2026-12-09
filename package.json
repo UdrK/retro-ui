@@ -1,7 +1,7 @@
 {
   "name": "@udrk/retro-ui",
-  "version": "0.2.1",
-  "description": "Minimalist retro BBS / TUI / CRT / Win98 React component library and theme tokens.",
+  "version": "1.0.0",
+  "description": "Minimalist retro BBS / TUI / CRT React component library and theme tokens.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
