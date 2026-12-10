@@ -7,7 +7,7 @@
 Minimalist retro BBS / TUI / CRT React component library and CSS theme tokens.
 
 ```text
-┌──[ @UDRK/RETRO-UI ]──────────────────────────[ v1.1.1 ]──┐
+┌──[ @UDRK/RETRO-UI ]──────────────────────────[ v1.2.0 ]──┐
 │  > Themes: cyan | green | amber | ops                    │
 │  > Zero runtime dependencies (React peerDependency only) │
 │  > Keyboard-first hooks & i18n-agnostic props            │
@@ -25,7 +25,7 @@ Minimalist retro BBS / TUI / CRT React component library and CSS theme tokens.
 
 ### Layout & Shell
 - `TuiWindow`, `TuiPanel`, `TuiHeader`, `TuiTopNav`, `TuiSidebar`, `TuiFooterBar`
-- `TuiModal`, `TuiHelpModal`, `CrtScanlines`
+- `TuiModal`, `TuiHelpModal`, `TuiScrollArea`, `CrtScanlines`
 
 ### Controls & Inputs
 - `TuiButton`, `TuiGuardedButton`, `TuiInput`, `TuiSelect`, `TuiTabs`, `TuiToggle`, `TuiThemeSelector`

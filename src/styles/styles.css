@@ -171,6 +171,13 @@ body {
   background: var(--theme-scroll-hover);
 }
 
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-scroll-thumb) var(--theme-bg);
+  }
+}
+
 /* CRT Scanlines Overlay */
 .tui-crt-scanlines {
   pointer-events: none;
@@ -582,8 +589,25 @@ body {
   font-size: inherit;
 }
 
+.tui-input:focus,
+.tui-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
 .tui-input::placeholder {
   color: var(--theme-muted);
+}
+
+.tui-input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.tui-input[type="number"]::-webkit-inner-spin-button,
+.tui-input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .tui-input-clear {
@@ -2127,5 +2151,64 @@ body {
 
   .tui-mobile-nav {
     display: flex;
+  }
+}
+
+/* ==========================================================================
+   Scroll Area
+   ========================================================================== */
+
+.tui-scroll-area {
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.tui-scroll-area--y {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.tui-scroll-area--x {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tui-scroll-area--both {
+  overflow: auto;
+}
+
+.tui-scroll-area--gutter {
+  scrollbar-gutter: stable;
+}
+
+.tui-scroll-area--bordered {
+  border: 1px solid var(--theme-border-dim);
+  background-color: var(--theme-surface);
+  padding: 6px 8px;
+}
+
+.tui-scroll-area::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.tui-scroll-area::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+
+.tui-scroll-area::-webkit-scrollbar-thumb {
+  background: var(--theme-scroll-thumb);
+  border: 1px solid var(--theme-bg);
+}
+
+.tui-scroll-area::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-scroll-hover);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .tui-scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-scroll-thumb) var(--theme-bg);
   }
 }

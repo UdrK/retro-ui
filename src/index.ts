@@ -47,6 +47,9 @@ export type { TuiModalProps } from './components/TuiModal';
 export { TuiPanel } from './components/TuiPanel';
 export type { TuiPanelProps, TuiPanelVariant } from './components/TuiPanel';
 
+export { TuiScrollArea } from './components/TuiScrollArea';
+export type { TuiScrollAreaProps, TuiScrollDirection } from './components/TuiScrollArea';
+
 export { TuiProgressBar } from './components/TuiProgressBar';
 export type { TuiProgressBarProps, TuiProgressBarVariant } from './components/TuiProgressBar';
 

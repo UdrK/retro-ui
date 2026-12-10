@@ -1,6 +1,6 @@
 {
   "name": "@udrk/retro-ui",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Minimalist retro BBS / TUI / CRT React component library and theme tokens.",
   "license": "MIT",
   "homepage": "https://udrk.github.io/retro-ui/",
