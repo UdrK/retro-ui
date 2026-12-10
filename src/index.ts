@@ -102,6 +102,9 @@ export type {
 export { TuiToggle } from './components/TuiToggle';
 export type { TuiToggleProps } from './components/TuiToggle';
 
+export { TuiTopNav } from './components/TuiTopNav';
+export type { TuiTopNavProps } from './components/TuiTopNav';
+
 export { TuiWindow } from './components/TuiWindow';
 export type { TuiWindowProps, TuiWindowVariant } from './components/TuiWindow';
 

@@ -1999,3 +1999,133 @@ body {
 .tui-guard--split .tui-guard-trigger {
   border: 0;
 }
+
+/* ==========================================================================
+   Horizontal Top Navigation & Mobile Tab Bar
+   ========================================================================== */
+
+.tui-topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 12px;
+  background-color: var(--theme-panel);
+  border-bottom: 1px solid var(--theme-border-dim);
+  font-family: var(--theme-font-mono);
+  flex-shrink: 0;
+  user-select: none;
+  overflow-x: auto;
+}
+
+.tui-topnav-items {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tui-topnav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--theme-fg);
+  background-color: var(--theme-bg);
+  border: 1px solid var(--theme-border-dim);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+}
+
+.tui-topnav-item:hover {
+  background-color: var(--theme-active-bg);
+  color: var(--theme-text-bright);
+  border-color: var(--theme-border);
+}
+
+.tui-topnav-item[data-active="true"] {
+  background-color: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  border-color: var(--theme-accent);
+}
+
+.tui-topnav-item[data-active="true"] .tui-nav-key {
+  background-color: var(--theme-bg);
+  color: var(--theme-accent);
+}
+
+.tui-topnav-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tui-mobile-nav {
+  display: none;
+  height: 36px;
+  background-color: var(--theme-panel);
+  border-top: 1px solid var(--theme-border);
+  font-family: var(--theme-font-mono);
+  flex-shrink: 0;
+}
+
+.tui-mobile-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 4px;
+  border: none;
+  border-right: 1px solid var(--theme-border-subtle);
+  background: transparent;
+  color: var(--theme-fg);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tui-mobile-tab:last-child {
+  border-right: none;
+}
+
+.tui-mobile-tab[data-active="true"] {
+  background-color: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  font-weight: 800;
+}
+
+.tui-mobile-tab-key {
+  opacity: 0.7;
+  font-size: 9px;
+}
+
+.tui-mobile-tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .tui-topnav {
+    padding: 4px 8px;
+  }
+
+  .tui-topnav--hide-mobile,
+  .tui-footer-bar--has-mobile {
+    display: none;
+  }
+
+  .tui-mobile-nav {
+    display: flex;
+  }
+}
