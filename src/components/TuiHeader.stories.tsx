@@ -8,7 +8,46 @@ export default {
   component: TuiHeader,
 } satisfies Meta<typeof TuiHeader>;
 
-export const Default: StoryFn = () => (
+export const StructuredDefault: StoryFn = () => (
+  <TuiHeader
+    brand="RETRO-BBS"
+    meta="NODE: ONLINE"
+    title="14.4K BAUD WORKSTATION"
+    right={
+      <>
+        <TuiClock />
+        <TuiButton variant="accent" hotkey="F1">
+          HELP
+        </TuiButton>
+      </>
+    }
+  />
+);
+
+export const CustomDecorator: StoryFn = () => (
+  <TuiHeader
+    brand="ZG-TUI"
+    meta="LINKS: 8"
+    title="GATEWAY // SEARCH"
+    decorator={{
+      brandPrefix: '>> ',
+      brandSuffix: '',
+      metaPrefix: '// ',
+      metaSuffix: '',
+      corner: '',
+    }}
+    right={
+      <>
+        <TuiClock />
+        <TuiButton variant="accent" hotkey="F1">
+          HELP
+        </TuiButton>
+      </>
+    }
+  />
+);
+
+export const LegacySlots: StoryFn = () => (
   <TuiHeader
     left={
       <div className="tui-header-group">

@@ -427,6 +427,7 @@ body {
   }
 
   .tui-header .tui-header-meta,
+  .tui-header .tui-header-title,
   .tui-header .tui-header-corner,
   .tui-header .tui-clock {
     display: none;

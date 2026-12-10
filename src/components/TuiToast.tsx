@@ -1,4 +1,10 @@
 import type { ReactNode } from 'react';
+import {
+  resolvePartDecorator,
+  useTuiDecorator,
+  type TuiBracketDecorator,
+  type TuiDecoratorPreset,
+} from './TuiDecoratorProvider';
 
 export type TuiToastVariant = 'info' | 'success' | 'warning' | 'danger';
 export type TuiToastPosition = 'bottom-right' | 'top-right';
@@ -12,6 +18,7 @@ export interface TuiToastProps {
   onClose?: () => void;
   closeLabel?: string;
   inline?: boolean;
+  decorator?: TuiDecoratorPreset | Partial<TuiBracketDecorator>;
   className?: string;
 }
 
@@ -27,8 +34,12 @@ export function TuiToast({
   onClose,
   closeLabel = 'X',
   inline = false,
+  decorator,
   className = '',
 }: TuiToastProps) {
+  const ctx = useTuiDecorator();
+  const dec = resolvePartDecorator(ctx, 'alert', decorator);
+
   if (!open) return null;
 
   return (
@@ -40,7 +51,13 @@ export function TuiToast({
       aria-live="polite"
     >
       <div className="tui-toast-main">
-        {title && <div className="tui-toast-title">[ {title} ]</div>}
+        {title && (
+          <div className="tui-toast-title">
+            {dec.prefix}
+            {title}
+            {dec.suffix}
+          </div>
+        )}
         <div className="tui-toast-msg">{message}</div>
       </div>
       {onClose && (

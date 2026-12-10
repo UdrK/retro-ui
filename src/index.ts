@@ -1,6 +1,24 @@
 export { CrtScanlines } from './components/CrtScanlines';
 export type { CrtScanlinesIntensity, CrtScanlinesProps } from './components/CrtScanlines';
 
+export {
+  TUI_DECORATOR_PRESETS,
+  TuiDecoratorProvider,
+  resolveDecoratorConfig,
+  useTuiDecorator,
+} from './components/TuiDecoratorProvider';
+export type {
+  TuiBracketDecorator,
+  TuiDecoratorConfig,
+  TuiDecoratorOverride,
+  TuiDecoratorPreset,
+  TuiDecoratorProviderProps,
+  TuiDecoratorValue,
+  TuiHeaderDecorator,
+  TuiNavDecorator,
+  TuiWindowDecorator,
+} from './components/TuiDecoratorProvider';
+
 export { TuiAlertBanner } from './components/TuiAlertBanner';
 export type { TuiAlertBannerProps, TuiAlertVariant } from './components/TuiAlertBanner';
 

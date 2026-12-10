@@ -1,3 +1,10 @@
+import {
+  resolvePartDecorator,
+  useTuiDecorator,
+  type TuiBracketDecorator,
+  type TuiDecoratorPreset,
+} from './TuiDecoratorProvider';
+
 export interface TuiTabOption<T extends string = string> {
   id: T;
   label: string;
@@ -7,6 +14,7 @@ export interface TuiTabsProps<T extends string = string> {
   options: TuiTabOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  decorator?: TuiDecoratorPreset | Partial<TuiBracketDecorator>;
   className?: string;
 }
 
@@ -17,8 +25,12 @@ export function TuiTabs<T extends string = string>({
   options,
   value,
   onChange,
+  decorator,
   className = '',
 }: TuiTabsProps<T>) {
+  const ctx = useTuiDecorator();
+  const dec = resolvePartDecorator(ctx, 'tabs', decorator);
+
   return (
     <div className={`tui-tabs ${className}`.trim()} role="tablist">
       {options.map((opt) => (
@@ -31,7 +43,9 @@ export function TuiTabs<T extends string = string>({
           className="tui-tab"
           onClick={() => onChange(opt.id)}
         >
-          [ {opt.label} ]
+          {dec.prefix}
+          {opt.label}
+          {dec.suffix}
         </button>
       ))}
     </div>
