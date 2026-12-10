@@ -9,8 +9,10 @@ import {
   type TuiDecoratorValue,
 } from './TuiDecoratorProvider';
 import { TuiHeader } from './TuiHeader';
+import { useTheme } from '../hooks/useTheme';
 import { TuiPanel } from './TuiPanel';
 import { TuiTabs } from './TuiTabs';
+import { TuiThemeSelector } from './TuiThemeSelector';
 import { TuiTopNav } from './TuiTopNav';
 import { TuiWindow } from './TuiWindow';
 
@@ -25,6 +27,7 @@ export const InteractivePresets: StoryFn = () => {
   const [preset, setPreset] = useState<TuiDecoratorPreset | 'custom'>('bbs');
   const [nav, setNav] = useState('live');
   const [tab, setTab] = useState('1h');
+  const { theme, setTheme } = useTheme();
 
   const value: TuiDecoratorValue =
     preset === 'custom'
@@ -35,6 +38,7 @@ export const InteractivePresets: StoryFn = () => {
           tabs: { prefix: '< ', suffix: ' >' },
           nav: { prefix: '', suffix: '', activeIndicator: '>', inactiveIndicator: ' ' },
           alert: { prefix: '! ', suffix: '' },
+          theme: { prefix: '', suffix: '' },
         }
       : preset;
 
@@ -109,6 +113,7 @@ export const InteractivePresets: StoryFn = () => {
                 <TuiPanel title="CPU LOAD">
                   Current preset: <strong>{preset.toUpperCase()}</strong>
                 </TuiPanel>
+                <TuiThemeSelector value={theme} onChange={setTheme} />
               </div>
             </TuiWindow>
           </div>

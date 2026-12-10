@@ -16,3 +16,13 @@ export const Default: StoryFn = () => {
     </div>
   );
 };
+
+export const BorderlessTags: StoryFn = () => {
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <div style={{ maxWidth: 520 }}>
+      <TuiThemeSelector value={theme} onChange={setTheme} decorator="none" />
+    </div>
+  );
+};

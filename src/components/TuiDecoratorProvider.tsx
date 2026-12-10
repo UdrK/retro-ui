@@ -37,6 +37,7 @@ export interface TuiDecoratorConfig {
   tabs: TuiBracketDecorator;
   nav: TuiNavDecorator;
   alert: TuiBracketDecorator;
+  theme: TuiBracketDecorator;
 }
 
 export interface TuiDecoratorOverride {
@@ -47,6 +48,7 @@ export interface TuiDecoratorOverride {
   tabs?: Partial<TuiBracketDecorator>;
   nav?: Partial<TuiNavDecorator>;
   alert?: Partial<TuiBracketDecorator>;
+  theme?: Partial<TuiBracketDecorator>;
 }
 
 export type TuiDecoratorValue = TuiDecoratorPreset | TuiDecoratorOverride;
@@ -71,6 +73,7 @@ export const TUI_DECORATOR_PRESETS: Record<TuiDecoratorPreset, TuiDecoratorConfi
     tabs: { prefix: '[ ', suffix: ' ]' },
     nav: { prefix: '[', suffix: ']', activeIndicator: '►', inactiveIndicator: ' ' },
     alert: { prefix: '[ ', suffix: ' ]' },
+    theme: { prefix: '[', suffix: ']' },
   },
   double: {
     header: {
@@ -91,6 +94,7 @@ export const TUI_DECORATOR_PRESETS: Record<TuiDecoratorPreset, TuiDecoratorConfi
     tabs: { prefix: '[ ', suffix: ' ]' },
     nav: { prefix: '[', suffix: ']', activeIndicator: '►', inactiveIndicator: ' ' },
     alert: { prefix: '[ ', suffix: ' ]' },
+    theme: { prefix: '[', suffix: ']' },
   },
   ascii: {
     header: {
@@ -111,6 +115,7 @@ export const TUI_DECORATOR_PRESETS: Record<TuiDecoratorPreset, TuiDecoratorConfi
     tabs: { prefix: '[ ', suffix: ' ]' },
     nav: { prefix: '[', suffix: ']', activeIndicator: '>', inactiveIndicator: ' ' },
     alert: { prefix: '[ ', suffix: ' ]' },
+    theme: { prefix: '[', suffix: ']' },
   },
   none: {
     header: {
@@ -131,6 +136,7 @@ export const TUI_DECORATOR_PRESETS: Record<TuiDecoratorPreset, TuiDecoratorConfi
     tabs: { prefix: '', suffix: '' },
     nav: { prefix: '', suffix: '', activeIndicator: '', inactiveIndicator: '' },
     alert: { prefix: '', suffix: '' },
+    theme: { prefix: '', suffix: '' },
   },
 };
 
@@ -149,6 +155,7 @@ export function resolveDecoratorConfig(
     tabs: { ...base.tabs, ...value.tabs },
     nav: { ...base.nav, ...value.nav },
     alert: { ...base.alert, ...value.alert },
+    theme: { ...base.theme, ...value.theme },
   };
 }
 
