@@ -1,9 +1,32 @@
 {
   "name": "@udrk/retro-ui",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Minimalist retro BBS / TUI / CRT React component library and theme tokens.",
   "license": "MIT",
+  "homepage": "https://udrk.github.io/retro-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UdrK/retro-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/UdrK/retro-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "retro",
+    "tui",
+    "bbs",
+    "crt",
+    "terminal",
+    "ui",
+    "components",
+    "design-system",
+    "theme"
+  ],
   "type": "module",
+  "sideEffects": [
+    "./dist/styles.css"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
