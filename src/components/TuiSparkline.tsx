@@ -32,6 +32,8 @@ export interface TuiSparklineProps {
   fill?: boolean;
   thresholds?: TuiSparklineThreshold[];
   interactive?: boolean;
+  pinnedIndex?: number | null;
+  onPointClick?: (index: number) => void;
   variant?: TuiSparklineVariant;
   className?: string;
 }
@@ -131,6 +133,8 @@ export function TuiSparkline({
   fill = false,
   thresholds = [],
   interactive = true,
+  pinnedIndex = null,
+  onPointClick,
   variant = 'accent',
   className = '',
 }: TuiSparklineProps) {
@@ -209,14 +213,25 @@ export function TuiSparkline({
     activeIdx !== null ? primarySeries.data[activeIdx] ?? latestPrimary : latestPrimary;
   const activeXLabel = activeIdx !== null && xLabels ? xLabels[activeIdx] : undefined;
 
-  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!interactive || !svgRef.current || pointCount <= 1) return;
+  const getIndexFromPointer = (clientX: number): number | null => {
+    if (!svgRef.current || pointCount <= 1) return pointCount === 1 ? 0 : null;
     const rect = svgRef.current.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const svgX = ((e.clientX - rect.left) / rect.width) * width;
+    if (rect.width <= 0) return null;
+    const svgX = ((clientX - rect.left) / rect.width) * width;
     const clamped = Math.max(padLeft, Math.min(padLeft + plotW, svgX));
-    const idx = Math.round(((clamped - padLeft) / plotW) * (pointCount - 1));
-    setHoverIdx(idx);
+    return Math.round(((clamped - padLeft) / plotW) * (pointCount - 1));
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (!interactive || pointCount <= 1) return;
+    const idx = getIndexFromPointer(e.clientX);
+    if (idx !== null) setHoverIdx(idx);
+  };
+
+  const handleClick = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (!onPointClick) return;
+    const idx = getIndexFromPointer(e.clientX);
+    if (idx !== null) onPointClick(idx);
   };
 
   const xTickIndices = useMemo(() => {
@@ -231,6 +246,15 @@ export function TuiSparkline({
       ? pointCount <= 1
         ? padLeft + plotW / 2
         : padLeft + (activeIdx / (pointCount - 1)) * plotW
+      : null;
+
+  const validPinnedIdx =
+    pinnedIndex !== null && pinnedIndex >= 0 && pinnedIndex < pointCount ? pinnedIndex : null;
+  const pinnedX =
+    validPinnedIdx !== null
+      ? pointCount <= 1
+        ? padLeft + plotW / 2
+        : padLeft + (validPinnedIdx / (pointCount - 1)) * plotW
       : null;
 
   return (
@@ -258,7 +282,7 @@ export function TuiSparkline({
       <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
-        className="tui-sparkline-svg"
+        className={`tui-sparkline-svg ${onPointClick ? 'tui-sparkline-svg--clickable' : ''}`.trim()}
         role="img"
         aria-label={
           label
@@ -267,6 +291,7 @@ export function TuiSparkline({
         }
         onPointerMove={handlePointerMove}
         onPointerLeave={() => setHoverIdx(null)}
+        onClick={handleClick}
       >
         {showGrid && (
           <g className="tui-sparkline-grid">
@@ -362,6 +387,28 @@ export function TuiSparkline({
               </g>
             );
           })
+        )}
+
+        {pinnedX !== null && validPinnedIdx !== null && (
+          <g className="tui-sparkline-pinned">
+            <line x1={pinnedX} y1={padTop} x2={pinnedX} y2={baseLineY} />
+            {computedSeries.map((s, idx) => {
+              const v = s.data[validPinnedIdx];
+              if (v === null || v === undefined || Number.isNaN(v)) return null;
+              const y = padTop + plotH - ((v - minVal) / span) * plotH;
+              return (
+                <circle
+                  key={`pin-${idx}`}
+                  cx={pinnedX}
+                  cy={y}
+                  r={3.5}
+                  fill="var(--theme-bg)"
+                  stroke={s.color}
+                  strokeWidth={1.8}
+                />
+              );
+            })}
+          </g>
         )}
 
         {hoverX !== null && activeIdx !== null && (

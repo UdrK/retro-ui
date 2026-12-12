@@ -1499,6 +1499,17 @@ body {
   touch-action: none;
 }
 
+.tui-sparkline-svg--clickable {
+  cursor: pointer;
+}
+
+.tui-sparkline-pinned line {
+  stroke: var(--theme-highlight);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+  opacity: 0.85;
+}
+
 .tui-sparkline-grid line {
   stroke: var(--theme-border-subtle);
   stroke-width: 1;
