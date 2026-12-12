@@ -145,7 +145,7 @@ export const CommandCenter: StoryFn = () => {
                     PURGE SNAPSHOTS
                   </TuiGuardedButton>
                   <TuiGuardedButton
-                    variant="split"
+                    variant="hazard"
                     onConfirm={() => setLastAction('LOCK VAULT executed')}
                   >
                     LOCK VAULT

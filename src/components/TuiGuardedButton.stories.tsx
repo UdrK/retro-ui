@@ -33,21 +33,41 @@ export const Alternatives: StoryFn = () => {
         </div>
       </TuiPanel>
 
-      <TuiPanel title="2. SPLIT (TWO-CHAMBER GUARD + TRIGGER)" variant="telemetry">
+      <TuiPanel title="2. HAZARD (SAFE WELL -> ARMED + STRIPED TRIGGER)" variant="telemetry">
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
           <TuiGuardedButton
-            variant="split"
+            variant="hazard"
             tone="danger"
-            onConfirm={() => setLog('Executed: DELETE VAULT (split)')}
+            onConfirm={() => setLog('Executed: DEL (hazard)')}
           >
-            DELETE VAULT
+            DEL
           </TuiGuardedButton>
           <TuiGuardedButton
-            variant="split"
+            variant="hazard"
             tone="accent"
-            onConfirm={() => setLog('Executed: FLUSH CACHE (split)')}
+            onConfirm={() => setLog('Executed: WIPE (hazard)')}
           >
-            FLUSH CACHE
+            WIPE
+          </TuiGuardedButton>
+        </div>
+      </TuiPanel>
+
+      <TuiPanel title="3. BOLT (MECHANICAL DEADBOLT LATCH)" variant="telemetry">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
+          <TuiGuardedButton
+            variant="bolt"
+            tone="danger"
+            onConfirm={() => setLog('Executed: EJECT (bolt)')}
+          >
+            EJECT
+          </TuiGuardedButton>
+          <TuiGuardedButton
+            variant="bolt"
+            tone="accent"
+            armedLabel="UNLOCKED"
+            onConfirm={() => setLog('Executed: OVERRIDE (bolt)')}
+          >
+            OVERRIDE
           </TuiGuardedButton>
         </div>
       </TuiPanel>

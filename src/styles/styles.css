@@ -1928,7 +1928,7 @@ body {
   opacity: 1;
   border-color: var(--theme-danger);
   background-color: var(--theme-danger);
-  color: #ffffff;
+  color: var(--theme-text-bright);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
   box-shadow: var(--theme-glow-danger);
 }
@@ -1959,6 +1959,8 @@ body {
 }
 
 .tui-guard-cap {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1967,7 +1969,7 @@ body {
   border: 1px solid var(--theme-danger);
   background-color: var(--theme-danger);
   background-image: var(--theme-hazard-stripe);
-  color: #ffffff;
+  color: var(--theme-text-bright);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
@@ -1980,49 +1982,262 @@ body {
 }
 
 .tui-guard--cover.is-armed .tui-guard-cap {
-  opacity: 0.85;
+  filter: brightness(0.9);
 }
 
 .tui-guard-hinge {
   font-size: 9px;
 }
 
-/* Variant 2: Split (Two-chamber guard pin + trigger) */
-.tui-guard--split {
-  align-items: stretch;
-  border: 1px solid var(--theme-border-dim);
-  background-color: var(--theme-bg);
+.tui-guard-cover-stage {
+  position: relative;
+  overflow: hidden;
+  display: grid;
 }
 
-.tui-guard-pin {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  border: 0;
-  border-right: 1px solid var(--theme-border-dim);
-  background-color: var(--theme-panel);
-  color: var(--theme-fg);
+.tui-guard-cover-trigger {
+  width: 100%;
+  opacity: 1;
+}
+
+.tui-guard-cover-film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border: 1px solid var(--theme-border-dim);
+  background-color: transparent;
+  transform: translateY(0);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tui-guard--cover.is-armed .tui-guard-cover-film {
+  transform: translateY(-100%);
 }
 
 .tui-guard-pin-dot {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   background-color: var(--theme-muted);
 }
 
-.tui-guard--split.is-armed .tui-guard-pin {
-  background-color: var(--theme-active-bg);
-  color: var(--theme-highlight);
+@media (prefers-reduced-motion: reduce) {
+  .tui-guard-cover-film,
+  .tui-guard-hazard-slider,
+  .tui-guard-hazard-label,
+  .tui-guard-bolt-grip,
+  .tui-guard-bolt-pin {
+    transition: none;
+  }
 }
 
-.tui-guard--split.is-armed .tui-guard-pin-dot {
-  background-color: var(--theme-highlight);
-  box-shadow: var(--theme-glow-border);
+/* Variant 2: Hazard (SAFE well + sliding cover -> ARMED + striped trigger) */
+.tui-guard--hazard {
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--theme-border-dim);
+  background-color: var(--theme-bg);
 }
 
-.tui-guard--split .tui-guard-trigger {
+.tui-guard-hazard-well {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  background-color: var(--theme-bg);
+  color: var(--theme-muted);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tui-guard-hazard-trigger {
   border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  opacity: 1;
+}
+
+.tui-guard-hazard-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tui-guard--hazard.is-armed.tui-guard--danger .tui-guard-hazard-trigger {
+  background-color: var(--theme-danger);
+  background-image: var(--theme-hazard-stripe);
+  color: var(--theme-text-bright);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  box-shadow: var(--theme-glow-danger);
+}
+
+.tui-guard--hazard.is-armed.tui-guard--danger .tui-guard-hazard-trigger .tui-guard-pin-dot {
+  background-color: var(--theme-text-bright);
+}
+
+.tui-guard--hazard.is-armed.tui-guard--accent .tui-guard-hazard-trigger {
+  background-color: var(--theme-accent);
+  background-image: var(--theme-hazard-stripe);
+  color: var(--theme-accent-contrast);
+}
+
+.tui-guard--hazard.is-armed.tui-guard--accent .tui-guard-hazard-trigger .tui-guard-pin-dot {
+  background-color: var(--theme-accent-contrast);
+}
+
+.tui-guard--hazard .tui-guard-pin-dot {
+  transform: translateY(0.5px);
+}
+
+.tui-guard-hazard-slider {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--theme-border-dim);
+  background-color: var(--theme-panel);
+  color: var(--theme-danger);
+  transform: translateX(100%);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease 220ms;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.tui-guard-hazard-label {
+  box-sizing: border-box;
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 4px 10px;
+  line-height: 1;
+}
+
+.tui-guard-hazard-label--safe {
+  opacity: 1;
+  transition: opacity 100ms ease 140ms;
+}
+
+.tui-guard-hazard-label--safe .tui-guard-pin-dot {
+  background-color: var(--theme-danger);
+}
+
+.tui-guard--hazard.tui-guard--accent .tui-guard-hazard-label--safe {
+  color: var(--theme-accent);
+}
+
+.tui-guard--hazard.tui-guard--accent .tui-guard-hazard-label--safe .tui-guard-pin-dot {
+  background-color: var(--theme-accent);
+}
+
+.tui-guard-hazard-label--armed {
+  opacity: 0;
+  color: var(--theme-highlight);
+  transition: opacity 80ms ease 0ms;
+}
+
+.tui-guard--hazard.is-armed .tui-guard-hazard-slider {
+  transform: translateX(0);
+  border-left: 0;
+  border-right: 1px solid var(--theme-border-dim);
+  background-color: var(--theme-active-bg);
+}
+
+.tui-guard--hazard.is-armed .tui-guard-hazard-label--safe {
+  opacity: 0;
+  transition: opacity 80ms ease 40ms;
+}
+
+.tui-guard--hazard.is-armed .tui-guard-hazard-label--armed {
+  opacity: 1;
+  transition: opacity 120ms ease 220ms;
+}
+
+/* Variant 3: Bolt (Mechanical deadbolt latch) */
+.tui-guard--bolt {
+  align-items: stretch;
+  border: 1px solid var(--theme-border-dim);
+  background-color: var(--theme-bg);
+}
+
+.tui-guard-bolt-handle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px 4px 8px;
+  border: 0;
+  border-right: 1px solid var(--theme-border-dim);
+  background-color: var(--theme-panel);
+  color: var(--theme-fg);
+  z-index: 2;
+}
+
+.tui-guard-bolt-grip {
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--theme-muted) 0 2px,
+    transparent 2px 5px
+  );
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tui-guard-bolt-pin {
+  position: absolute;
+  right: -11px;
+  top: 50%;
+  width: 11px;
+  height: 6px;
+  margin-top: -3px;
+  background-color: var(--theme-muted);
+  border: 1px solid var(--theme-border-dim);
+  border-left: 0;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 140ms ease;
+}
+
+.tui-guard--bolt.is-armed .tui-guard-bolt-handle {
+  background-color: var(--theme-active-bg);
+}
+
+.tui-guard--bolt.is-armed .tui-guard-bolt-grip {
+  transform: translateX(-2px);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--theme-highlight) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.tui-guard--bolt.is-armed .tui-guard-bolt-pin {
+  transform: translateX(-11px);
+  background-color: var(--theme-highlight);
+}
+
+.tui-guard-bolt-trigger {
+  border: 0;
+  padding: 4px 12px 4px 16px;
 }
 
 /* ==========================================================================
