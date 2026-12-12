@@ -85,7 +85,12 @@ export { TuiSidebar } from './components/TuiSidebar';
 export type { TuiNavItem, TuiSidebarProps } from './components/TuiSidebar';
 
 export { TuiSparkline } from './components/TuiSparkline';
-export type { TuiSparklineProps, TuiSparklineVariant } from './components/TuiSparkline';
+export type {
+  TuiSparklineProps,
+  TuiSparklineSeries,
+  TuiSparklineThreshold,
+  TuiSparklineVariant,
+} from './components/TuiSparkline';
 
 export { TuiSpecList } from './components/TuiSpecList';
 export type { TuiSpecItem, TuiSpecListProps } from './components/TuiSpecList';

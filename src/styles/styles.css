@@ -1448,11 +1448,33 @@ body {
   color: var(--theme-danger);
 }
 
+.tui-sparkline--highlight {
+  color: var(--theme-highlight);
+}
+
+.tui-sparkline--muted {
+  color: var(--theme-muted);
+}
+
 .tui-sparkline-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   font-size: 11px;
+}
+
+.tui-sparkline-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tui-sparkline-stats {
+  color: var(--theme-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
 .tui-sparkline-label {
@@ -1474,12 +1496,25 @@ body {
   display: block;
   background-color: var(--theme-bg);
   border: 1px solid var(--theme-border-dim);
+  touch-action: none;
 }
 
 .tui-sparkline-grid line {
   stroke: var(--theme-border-subtle);
   stroke-width: 1;
   stroke-dasharray: 2 2;
+}
+
+.tui-sparkline-threshold line {
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.75;
+}
+
+.tui-sparkline-threshold text {
+  font-family: var(--theme-font-mono);
+  font-size: 8px;
+  font-weight: 700;
 }
 
 .tui-sparkline-axes line {
@@ -1490,15 +1525,50 @@ body {
 .tui-sparkline-axes text {
   fill: var(--theme-muted);
   font-family: var(--theme-font-mono);
-  font-size: 9px;
+  font-size: 8.5px;
 }
 
 .tui-sparkline-line {
-  stroke: currentColor;
   stroke-width: 1.8;
   stroke-linejoin: round;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 2px currentColor);
+}
+
+.tui-sparkline-crosshair line {
+  stroke: var(--theme-fg);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+  opacity: 0.5;
+}
+
+.tui-sparkline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 10px;
+  padding-top: 2px;
+}
+
+.tui-sparkline-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-sparkline-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 3px;
+}
+
+.tui-sparkline-legend-label {
+  color: var(--theme-muted);
+  text-transform: uppercase;
+}
+
+.tui-sparkline-legend-val {
+  font-weight: 700;
 }
 
 /* ==========================================================================
