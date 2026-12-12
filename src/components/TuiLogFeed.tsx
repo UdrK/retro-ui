@@ -1,10 +1,16 @@
+import type { ReactNode } from 'react';
+
 export type TuiLogLevel = 'info' | 'ok' | 'warn' | 'err';
 
 export interface TuiLogEntry {
   id?: string;
   timestamp?: string;
   level?: TuiLogLevel;
+  /** Optional custom label shown in place of INFO/OK/WARN/ERR (colored by `level`). */
+  levelLabel?: string;
   message: string;
+  /** Optional right-aligned row actions (e.g. delete button). */
+  actions?: ReactNode;
 }
 
 export interface TuiLogFeedProps {
@@ -42,15 +48,17 @@ export function TuiLogFeed({
       ) : (
         entries.map((entry, idx) => {
           const lvl = entry.level ?? 'info';
+          const label = entry.levelLabel ?? LEVEL_TAG[lvl];
           return (
             <div key={entry.id ?? idx} className="tui-log-row">
               {entry.timestamp && (
                 <span className="tui-log-ts">{entry.timestamp}</span>
               )}
               <span className={`tui-log-lvl tui-log-lvl--${lvl}`}>
-                [{LEVEL_TAG[lvl]}]
+                [{label}]
               </span>
               <span className="tui-log-msg">{entry.message}</span>
+              {entry.actions && <span className="tui-log-actions">{entry.actions}</span>}
             </div>
           );
         })

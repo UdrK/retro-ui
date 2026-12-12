@@ -1921,6 +1921,7 @@ body {
   display: flex;
   align-items: baseline;
   gap: 8px;
+  padding: 2px 0;
 }
 
 .tui-log-ts {
@@ -1950,6 +1951,16 @@ body {
 .tui-log-msg {
   color: var(--theme-fg);
   word-break: break-word;
+  flex: 1;
+  min-width: 0;
+}
+
+.tui-log-actions {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .tui-log-empty {
