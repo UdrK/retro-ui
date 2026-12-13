@@ -10,6 +10,7 @@ export default {
 
 export const Alternatives: StoryFn = () => {
   const [log, setLog] = useState<string>('Waiting for two-step confirmation...');
+  const [tagDraft, setTagDraft] = useState<string>('');
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '580px' }}>
@@ -69,6 +70,34 @@ export const Alternatives: StoryFn = () => {
           >
             OVERRIDE
           </TuiGuardedButton>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <input
+              type="text"
+              value={tagDraft}
+              onChange={(e) => setTagDraft(e.target.value)}
+              placeholder="+ New tag"
+              style={{
+                padding: '4px 8px',
+                fontSize: '12px',
+                fontFamily: 'var(--theme-font-mono)',
+                background: 'var(--theme-bg)',
+                color: 'var(--theme-fg)',
+                border: '1px solid var(--theme-border-dim)',
+              }}
+            />
+            <TuiGuardedButton
+              variant="bolt"
+              tone="accent"
+              armed={tagDraft.trim().length > 0}
+              allowManualArm={false}
+              onConfirm={() => {
+                setLog(`Executed: + TAG (${tagDraft.trim()})`);
+                setTagDraft('');
+              }}
+            >
+              + TAG
+            </TuiGuardedButton>
+          </div>
         </div>
       </TuiPanel>
 

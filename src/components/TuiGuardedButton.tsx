@@ -16,6 +16,9 @@ export interface TuiGuardedButtonProps {
   safeLabel?: string;
   armButtonLabel?: string;
   autoResetMs?: number;
+  armed?: boolean;
+  onArmedChange?: (armed: boolean) => void;
+  allowManualArm?: boolean;
   disabled?: boolean;
   className?: string;
 }
@@ -55,27 +58,41 @@ export function TuiGuardedButton({
   safeLabel = 'SAFE',
   armButtonLabel = 'ARMED',
   autoResetMs = 4000,
+  armed: armedProp,
+  onArmedChange,
+  allowManualArm = true,
   disabled = false,
   className = '',
 }: TuiGuardedButtonProps) {
-  const [armed, setArmed] = useState(false);
+  const isControlled = armedProp !== undefined;
+  const [internalArmed, setInternalArmed] = useState(false);
+  const armed = isControlled ? armedProp : internalArmed;
+
+  const setArmed = (next: boolean) => {
+    if (!isControlled) {
+      setInternalArmed(next);
+    }
+    onArmedChange?.(next);
+  };
 
   useEffect(() => {
     if (!armed || autoResetMs <= 0) return;
+    if (isControlled && !onArmedChange) return;
     const timer = window.setTimeout(() => setArmed(false), autoResetMs);
     return () => window.clearTimeout(timer);
-  }, [armed, autoResetMs]);
+  }, [armed, autoResetMs, isControlled, onArmedChange]);
 
   useEffect(() => {
-    if (disabled) setArmed(false);
-  }, [disabled]);
+    if (disabled && !isControlled) setInternalArmed(false);
+  }, [disabled, isControlled]);
 
   const handleArm = () => {
-    if (disabled) return;
+    if (disabled || !allowManualArm) return;
     setArmed(true);
   };
 
   const handleDisarm = () => {
+    if (disabled) return;
     setArmed(false);
   };
 
@@ -84,6 +101,9 @@ export function TuiGuardedButton({
     setArmed(false);
     onConfirm();
   };
+
+  const guardDisabled =
+    disabled || (!armed && !allowManualArm) || (armed && isControlled && !onArmedChange);
 
   if (variant === 'hazard') {
     return (
@@ -126,7 +146,7 @@ export function TuiGuardedButton({
         <button
           type="button"
           className="tui-guard-hazard-slider"
-          disabled={disabled}
+          disabled={guardDisabled}
           aria-pressed={armed}
           onClick={armed ? handleDisarm : handleArm}
         >
@@ -152,7 +172,7 @@ export function TuiGuardedButton({
         <button
           type="button"
           className="tui-guard-bolt-handle"
-          disabled={disabled}
+          disabled={guardDisabled}
           aria-pressed={armed}
           aria-label={armed ? `Lock ${safeLabel}` : `Unlock ${armButtonLabel}`}
           onClick={armed ? handleDisarm : handleArm}
@@ -182,7 +202,7 @@ export function TuiGuardedButton({
       <button
         type="button"
         className="tui-guard-cap"
-        disabled={disabled}
+        disabled={guardDisabled}
         aria-expanded={armed}
         onClick={armed ? handleDisarm : handleArm}
       >

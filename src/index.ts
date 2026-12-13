@@ -74,6 +74,7 @@ export type { TuiProgressBarProps, TuiProgressBarVariant } from './components/Tu
 export { TuiSegmentDisplay } from './components/TuiSegmentDisplay';
 export type {
   TuiSegmentColor,
+  TuiSegmentCount,
   TuiSegmentDisplayProps,
   TuiSegmentSize,
 } from './components/TuiSegmentDisplay';

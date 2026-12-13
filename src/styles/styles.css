@@ -1490,6 +1490,10 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.tui-sparkline-canvas {
+  position: relative;
+}
+
 .tui-sparkline-svg {
   width: 100%;
   height: auto;
@@ -1579,6 +1583,50 @@ body {
 }
 
 .tui-sparkline-legend-val {
+  font-weight: 700;
+}
+
+.tui-sparkline-tooltip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  background-color: var(--theme-bg);
+  border: 1px solid var(--theme-highlight);
+  padding: 5px 8px;
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.tui-sparkline-tooltip-time {
+  color: var(--theme-muted);
+  font-weight: 700;
+  border-bottom: 1px dashed var(--theme-border-dim);
+  padding-bottom: 3px;
+  margin-bottom: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-sparkline-tooltip-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tui-sparkline-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-sparkline-tooltip-label {
+  color: var(--theme-fg);
+}
+
+.tui-sparkline-tooltip-val {
+  margin-left: auto;
   font-weight: 700;
 }
 

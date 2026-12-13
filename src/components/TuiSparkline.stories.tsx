@@ -64,6 +64,38 @@ export const MultiSeriesTelemetry: StoryFn = () => (
   </div>
 );
 
+export const PinnedWithTopLegend: StoryFn = () => (
+  <div style={{ maxWidth: '520px' }}>
+    <TuiSparkline
+      label="CPU %"
+      width={460}
+      height={180}
+      min={0}
+      max={100}
+      unit="%"
+      fill
+      showLegend
+      legendPosition="top"
+      pinnedIndex={3}
+      showPinnedTooltip
+      xLabels={['14:00', '14:10', '14:20', '14:30', '14:40', '14:50', '15:00']}
+      pinnedLabels={[
+        '2026-12-13 14:00',
+        '2026-12-13 14:10',
+        '2026-12-13 14:20',
+        '2026-12-13 14:30',
+        '2026-12-13 14:40',
+        '2026-12-13 14:50',
+        '2026-12-13 15:00',
+      ]}
+      series={[
+        { label: 'CPU %', data: [22, 28, 35, 68, 54, 41, 47], variant: 'accent' },
+        { label: 'IOwait %', data: [2, 4, 3, 18, 9, 5, 4], variant: 'highlight' },
+      ]}
+    />
+  </div>
+);
+
 export const Interactive: StoryFn<TuiSparklineProps> = (args) => (
   <div style={{ maxWidth: '420px' }}>
     <TuiSparkline {...args} />

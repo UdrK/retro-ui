@@ -28,11 +28,14 @@ export interface TuiSparklineProps {
   showAxes?: boolean;
   showGrid?: boolean;
   showLegend?: boolean;
+  legendPosition?: 'top' | 'bottom';
   showStats?: boolean;
   fill?: boolean;
   thresholds?: TuiSparklineThreshold[];
   interactive?: boolean;
   pinnedIndex?: number | null;
+  pinnedLabels?: string[];
+  showPinnedTooltip?: boolean;
   onPointClick?: (index: number) => void;
   variant?: TuiSparklineVariant;
   className?: string;
@@ -129,11 +132,14 @@ export function TuiSparkline({
   showAxes = true,
   showGrid = true,
   showLegend: showLegendProp,
+  legendPosition = 'bottom',
   showStats = false,
   fill = false,
   thresholds = [],
   interactive = true,
   pinnedIndex = null,
+  pinnedLabels,
+  showPinnedTooltip = false,
   onPointClick,
   variant = 'accent',
   className = '',
@@ -257,6 +263,40 @@ export function TuiSparkline({
         : padLeft + (validPinnedIdx / (pointCount - 1)) * plotW
       : null;
 
+  const pinnedAnchorY = useMemo(() => {
+    if (validPinnedIdx === null) return null;
+    for (const s of computedSeries) {
+      const v = s.data[validPinnedIdx];
+      if (v !== null && v !== undefined && !Number.isNaN(v)) {
+        return padTop + plotH - ((v - minVal) / span) * plotH;
+      }
+    }
+    return padTop + plotH / 2;
+  }, [validPinnedIdx, computedSeries, padTop, plotH, minVal, span]);
+
+  const pinnedTitle =
+    validPinnedIdx !== null ? pinnedLabels?.[validPinnedIdx] ?? xLabels?.[validPinnedIdx] : undefined;
+
+  const legendNode = showLegend ? (
+    <div className="tui-sparkline-legend">
+      {computedSeries.map((s, idx) => {
+        const val =
+          activeIdx !== null
+            ? s.data[activeIdx] ?? getLatestNumeric(s.data)
+            : getLatestNumeric(s.data);
+        return (
+          <span key={`${s.label}-${idx}`} className="tui-sparkline-legend-item">
+            <span className="tui-sparkline-swatch" style={{ backgroundColor: s.color }} />
+            <span className="tui-sparkline-legend-label">{s.label}</span>
+            <span className="tui-sparkline-legend-val" style={{ color: s.color }}>
+              {val !== null && val !== undefined ? `${formatValue(val)}${unit}` : '--'}
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  ) : null;
+
   return (
     <div className={`tui-sparkline ${VARIANT_CLASS[variant]} ${className}`.trim()}>
       {(label || unit !== undefined || showStats) && (
@@ -279,7 +319,10 @@ export function TuiSparkline({
         </div>
       )}
 
-      <svg
+      {legendPosition === 'top' && legendNode}
+
+      <div className="tui-sparkline-canvas">
+        <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
         className={`tui-sparkline-svg ${onPointClick ? 'tui-sparkline-svg--clickable' : ''}`.trim()}
@@ -422,27 +465,42 @@ export function TuiSparkline({
             })}
           </g>
         )}
-      </svg>
+        </svg>
 
-      {showLegend && (
-        <div className="tui-sparkline-legend">
-          {computedSeries.map((s, idx) => {
-            const val =
-              activeIdx !== null
-                ? s.data[activeIdx] ?? getLatestNumeric(s.data)
-                : getLatestNumeric(s.data);
-            return (
-              <span key={`${s.label}-${idx}`} className="tui-sparkline-legend-item">
-                <span className="tui-sparkline-swatch" style={{ backgroundColor: s.color }} />
-                <span className="tui-sparkline-legend-label">{s.label}</span>
-                <span className="tui-sparkline-legend-val" style={{ color: s.color }}>
-                  {val !== null && val !== undefined ? `${formatValue(val)}${unit}` : '--'}
-                </span>
-              </span>
-            );
-          })}
-        </div>
-      )}
+        {showPinnedTooltip && validPinnedIdx !== null && pinnedX !== null && pinnedAnchorY !== null && (
+          <div
+            className="tui-sparkline-tooltip"
+            style={{
+              ...(pinnedX > width * 0.65
+                ? { right: `${((width - pinnedX) / width) * 100}%`, marginRight: '8px' }
+                : { left: `${(pinnedX / width) * 100}%`, marginLeft: '8px' }),
+              ...(pinnedAnchorY > height * 0.55
+                ? { bottom: `${((height - pinnedAnchorY) / height) * 100}%` }
+                : { top: `${(pinnedAnchorY / height) * 100}%` }),
+            }}
+          >
+            {pinnedTitle && <div className="tui-sparkline-tooltip-time">{pinnedTitle}</div>}
+            <div className="tui-sparkline-tooltip-rows">
+              {computedSeries.map((s, idx) => {
+                const v = s.data[validPinnedIdx];
+                if (v === null || v === undefined || Number.isNaN(v)) return null;
+                return (
+                  <div key={`tt-${s.label}-${idx}`} className="tui-sparkline-tooltip-row">
+                    <span className="tui-sparkline-swatch" style={{ backgroundColor: s.color }} />
+                    <span className="tui-sparkline-tooltip-label">{s.label}</span>
+                    <span className="tui-sparkline-tooltip-val" style={{ color: s.color }}>
+                      {formatValue(v)}
+                      {unit}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {legendPosition === 'bottom' && legendNode}
     </div>
   );
 }
