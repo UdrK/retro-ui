@@ -2571,7 +2571,8 @@ body {
 
 /* ── TuiDatePicker (BIOS / DOS Segmented + Split Calendar) ───────────────── */
 
-.tui-cal-root {
+.tui-cal-root,
+.tui-tp-root {
   position: relative;
   display: inline-flex;
   font-family: var(--theme-font-mono);
@@ -2579,7 +2580,8 @@ body {
   user-select: none;
 }
 
-.tui-cal-bios-bar {
+.tui-cal-bios-bar,
+.tui-tp-bar {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--theme-border-dim);
@@ -2591,21 +2593,26 @@ body {
 }
 
 .tui-cal-bios-bar:focus-within,
-.tui-cal-bios-bar[data-open="true"] {
+.tui-cal-bios-bar[data-open="true"],
+.tui-tp-bar:focus-within,
+.tui-tp-bar[data-open="true"] {
   border-color: var(--theme-accent);
 }
 
-.tui-cal-bios-bar[data-disabled="true"] {
+.tui-cal-bios-bar[data-disabled="true"],
+.tui-tp-bar[data-disabled="true"] {
   opacity: 0.45;
   pointer-events: none;
 }
 
-.tui-cal-bios-prompt {
+.tui-cal-bios-prompt,
+.tui-tp-prompt {
   padding: 0 6px;
 }
 
 .tui-cal-bios-step,
-.tui-cal-bios-toggle {
+.tui-cal-bios-toggle,
+.tui-tp-toggle {
   background: transparent;
   border: none;
   color: var(--theme-accent);
@@ -2632,20 +2639,24 @@ body {
 .tui-cal-bios-step:hover:not(:disabled),
 .tui-cal-bios-toggle:hover:not(:disabled),
 .tui-cal-bios-step:focus-visible,
-.tui-cal-bios-toggle:focus-visible {
+.tui-cal-bios-toggle:focus-visible,
+.tui-tp-toggle:hover:not(:disabled),
+.tui-tp-toggle:focus-visible {
   background-color: var(--theme-active-bg);
   color: var(--theme-text-bright);
   outline: none;
 }
 
-.tui-cal-bios-segments {
+.tui-cal-bios-segments,
+.tui-tp-segments {
   display: inline-flex;
   align-items: center;
   padding: 0 4px;
   font-variant-numeric: tabular-nums;
 }
 
-.tui-cal-bios-seg {
+.tui-cal-bios-seg,
+.tui-tp-seg {
   background: transparent;
   border: none;
   color: var(--theme-fg);
@@ -2657,18 +2668,22 @@ body {
 }
 
 .tui-cal-bios-seg:hover:not(:disabled),
-.tui-cal-bios-seg:focus-visible {
+.tui-cal-bios-seg:focus-visible,
+.tui-tp-seg:hover:not(:disabled),
+.tui-tp-seg:focus-visible {
   background-color: var(--theme-accent);
   color: var(--theme-accent-contrast);
   outline: none;
 }
 
-.tui-cal-bios-sep {
+.tui-cal-bios-sep,
+.tui-tp-sep {
   color: var(--theme-muted);
 }
 
 /* Popover Container (portaled to document.body) */
-.tui-cal-popover {
+.tui-cal-popover,
+.tui-tp-popover {
   position: fixed;
   z-index: 9999;
   font-family: var(--theme-font-mono);
@@ -2682,6 +2697,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.tui-cal-popover {
   min-width: 392px;
 }
 
@@ -2902,4 +2920,152 @@ body {
 
 .tui-cal-wk-col {
   font-weight: 700;
+}
+
+
+/* ==========================================================================
+   Time Picker (Drum / Matrix / Keypad)
+   ========================================================================== */
+
+.tui-tp-popover {
+  width: auto;
+  min-width: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tui-tp-col-head {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--theme-muted);
+  text-align: center;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.tui-tp-drum-layout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tui-tp-drum-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 52px;
+  border: 1px solid var(--theme-border-dim);
+  padding: 4px;
+  background-color: var(--theme-bg);
+}
+
+.tui-tp-drum-colon {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--theme-accent);
+  padding-top: 14px;
+}
+
+.tui-tp-arrow-btn,
+.tui-tp-drum-cell,
+.tui-tp-grid-btn {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border-subtle);
+  color: var(--theme-fg);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 6px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.tui-tp-arrow-btn:hover,
+.tui-tp-drum-cell:hover,
+.tui-tp-grid-btn:hover {
+  border-color: var(--theme-accent);
+  background-color: var(--theme-active-bg);
+}
+
+.tui-tp-drum-cell[data-active="true"],
+.tui-tp-grid-btn[data-active="true"] {
+  background-color: var(--theme-accent);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+}
+
+.tui-tp-matrix-layout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.tui-tp-hour-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.tui-tp-min-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.tui-tp-fine-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.tui-tp-fine-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--theme-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-tp-keypad-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 210px;
+}
+
+.tui-tp-readout {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--theme-accent);
+  text-align: center;
+  padding: 4px 8px;
+  border: 1px solid var(--theme-border);
+  background-color: var(--theme-bg);
+  text-shadow: var(--theme-glow-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-tp-step-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.tui-tp-presets-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.tui-tp-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--theme-border-subtle);
 }

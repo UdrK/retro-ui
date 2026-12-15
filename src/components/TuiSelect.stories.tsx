@@ -35,11 +35,39 @@ export const Default: StoryFn = () => {
   );
 };
 
+export const MultiSelect: StoryFn = () => {
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  return (
+    <div style={{ minHeight: 160 }}>
+      <TuiSelect
+        multiple
+        prompt="TAGS:"
+        emptyLabel="NONE"
+        value={selectedTags}
+        onChange={setSelectedTags}
+        options={[
+          { value: 'caffe', label: '#caffe' },
+          { value: 'malditesta', label: '#malditesta' },
+          { value: 'allenamento', label: '#allenamento' },
+        ]}
+      />
+    </div>
+  );
+};
+
 export const Interactive: StoryFn<TuiSelectProps> = (args) => {
-  const [val, setVal] = useState(args.value || 'auto');
+  const [val, setVal] = useState(
+    !args.multiple && typeof args.value === 'string' ? args.value : 'auto'
+  );
   return (
     <div style={{ minHeight: 120 }}>
-      <TuiSelect {...args} value={val} onChange={setVal} />
+      <TuiSelect
+        options={args.options}
+        prompt={args.prompt}
+        value={val}
+        onChange={setVal}
+      />
     </div>
   );
 };

@@ -34,6 +34,9 @@ export type { TuiButtonProps, TuiButtonSize, TuiButtonVariant } from './componen
 export { TuiClock } from './components/TuiClock';
 export type { TuiClockProps } from './components/TuiClock';
 
+export { TuiTimePicker } from './components/TuiTimePicker';
+export type { TuiTimePickerProps } from './components/TuiTimePicker';
+
 export { TuiDatePicker } from './components/TuiDatePicker';
 export type { TuiDatePickerProps } from './components/TuiDatePicker';
 
@@ -83,7 +86,12 @@ export type {
 } from './components/TuiSegmentDisplay';
 
 export { TuiSelect } from './components/TuiSelect';
-export type { TuiSelectOption, TuiSelectProps } from './components/TuiSelect';
+export type {
+  TuiMultiSelectProps,
+  TuiSelectOption,
+  TuiSelectProps,
+  TuiSingleSelectProps,
+} from './components/TuiSelect';
 
 export { TuiSidebar } from './components/TuiSidebar';
 export type { TuiNavItem, TuiSidebarProps } from './components/TuiSidebar';
