@@ -2568,3 +2568,338 @@ body {
     scrollbar-color: var(--theme-scroll-thumb) var(--theme-bg);
   }
 }
+
+/* ── TuiDatePicker (BIOS / DOS Segmented + Split Calendar) ───────────────── */
+
+.tui-cal-root {
+  position: relative;
+  display: inline-flex;
+  font-family: var(--theme-font-mono);
+  font-size: 12px;
+  user-select: none;
+}
+
+.tui-cal-bios-bar {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--theme-border-dim);
+  background-color: var(--theme-surface);
+  color: var(--theme-fg);
+  font-family: var(--theme-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tui-cal-bios-bar:focus-within,
+.tui-cal-bios-bar[data-open="true"] {
+  border-color: var(--theme-accent);
+}
+
+.tui-cal-bios-bar[data-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.tui-cal-bios-prompt {
+  padding: 0 6px;
+}
+
+.tui-cal-bios-step,
+.tui-cal-bios-toggle {
+  background: transparent;
+  border: none;
+  color: var(--theme-accent);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  padding: 4px 7px;
+  cursor: pointer;
+}
+
+.tui-cal-bios-step {
+  border-left: 1px solid var(--theme-border-subtle);
+  border-right: 1px solid var(--theme-border-subtle);
+}
+
+.tui-cal-bios-step:first-child {
+  border-left: none;
+}
+
+.tui-cal-bios-step:last-child {
+  border-right: none;
+}
+
+.tui-cal-bios-step:hover:not(:disabled),
+.tui-cal-bios-toggle:hover:not(:disabled),
+.tui-cal-bios-step:focus-visible,
+.tui-cal-bios-toggle:focus-visible {
+  background-color: var(--theme-active-bg);
+  color: var(--theme-text-bright);
+  outline: none;
+}
+
+.tui-cal-bios-segments {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-cal-bios-seg {
+  background: transparent;
+  border: none;
+  color: var(--theme-fg);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.tui-cal-bios-seg:hover:not(:disabled),
+.tui-cal-bios-seg:focus-visible {
+  background-color: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  outline: none;
+}
+
+.tui-cal-bios-sep {
+  color: var(--theme-muted);
+}
+
+/* Popover Container (portaled to document.body) */
+.tui-cal-popover {
+  position: fixed;
+  z-index: 9999;
+  font-family: var(--theme-font-mono);
+  font-size: 12px;
+  color: var(--theme-fg);
+  user-select: none;
+  border: 1px solid var(--theme-border);
+  background-color: var(--theme-panel);
+  box-shadow: var(--theme-glow-border);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 392px;
+}
+
+.tui-cal-nav-btn {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border-dim);
+  color: var(--theme-fg);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.tui-cal-nav-btn:hover,
+.tui-cal-nav-btn:focus-visible {
+  border-color: var(--theme-accent);
+  background-color: var(--theme-active-bg);
+  color: var(--theme-text-bright);
+  outline: none;
+}
+
+.tui-cal-weekdays,
+.tui-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.tui-cal-wd {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--theme-muted);
+  padding: 2px 0;
+}
+
+.tui-cal-day {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--theme-fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 2px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tui-cal-day[data-outside="true"] {
+  color: var(--theme-muted);
+  opacity: 0.6;
+}
+
+.tui-cal-day[data-today="true"] {
+  border-color: var(--theme-border-dim);
+  color: var(--theme-highlight);
+}
+
+.tui-cal-day:hover:not(:disabled),
+.tui-cal-day:focus-visible {
+  background-color: var(--theme-active-bg);
+  border-color: var(--theme-accent);
+  color: var(--theme-text-bright);
+  outline: none;
+}
+
+.tui-cal-day[data-selected="true"] {
+  background-color: var(--theme-accent);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.tui-cal-day:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.tui-cal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--theme-border-dim);
+}
+
+.tui-cal-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.tui-cal-foot-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  color: var(--theme-accent);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tui-cal-foot-btn:hover:not(:disabled),
+.tui-cal-foot-btn:focus-visible {
+  background-color: var(--theme-active-bg);
+  color: var(--theme-text-bright);
+  outline: none;
+}
+
+.tui-cal-foot-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tui-cal-foot-close {
+  color: var(--theme-muted);
+}
+
+/* BIOS Split Popover Layout */
+.tui-cal-bios-split {
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  gap: 8px;
+}
+
+.tui-cal-bios-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 8px;
+  border-right: 1px solid var(--theme-border-dim);
+}
+
+.tui-cal-year-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.tui-cal-year-label {
+  color: var(--theme-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-cal-month-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.tui-cal-month-btn {
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border-subtle);
+  color: var(--theme-fg);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.tui-cal-month-btn:hover,
+.tui-cal-month-btn:focus-visible {
+  border-color: var(--theme-accent);
+  background-color: var(--theme-active-bg);
+  outline: none;
+}
+
+.tui-cal-month-btn[data-active="true"] {
+  background-color: var(--theme-accent);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+}
+
+.tui-cal-bios-rail-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+  border-top: 1px solid var(--theme-border-subtle);
+}
+
+.tui-cal-bios-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tui-cal-bios-wk-head,
+.tui-cal-bios-wk-row {
+  display: grid;
+  grid-template-columns: 28px repeat(7, 1fr);
+  gap: 2px;
+  align-items: center;
+}
+
+.tui-cal-bios-wk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tui-cal-wk-col,
+.tui-cal-wk-num {
+  font-size: 10px;
+  color: var(--theme-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.tui-cal-wk-col {
+  font-weight: 700;
+}

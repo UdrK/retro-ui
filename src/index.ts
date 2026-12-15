@@ -34,6 +34,9 @@ export type { TuiButtonProps, TuiButtonSize, TuiButtonVariant } from './componen
 export { TuiClock } from './components/TuiClock';
 export type { TuiClockProps } from './components/TuiClock';
 
+export { TuiDatePicker } from './components/TuiDatePicker';
+export type { TuiDatePickerProps } from './components/TuiDatePicker';
+
 export { TuiFooterBar } from './components/TuiFooterBar';
 export type { FooterKeyItem, TuiFooterBarProps } from './components/TuiFooterBar';
 
