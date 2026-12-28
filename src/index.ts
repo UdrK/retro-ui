@@ -40,8 +40,20 @@ export type { TuiTimePickerProps } from './components/TuiTimePicker';
 export { TuiDatePicker } from './components/TuiDatePicker';
 export type { TuiDatePickerProps } from './components/TuiDatePicker';
 
+export { TuiDeckSwitch } from './components/TuiDeckSwitch';
+export type {
+  TuiDeckSwitchItem,
+  TuiDeckSwitchProps,
+  TuiDeckSwitchSize,
+  TuiDeckSwitchVariant,
+} from './components/TuiDeckSwitch';
+
 export { TuiFooterBar } from './components/TuiFooterBar';
-export type { FooterKeyItem, TuiFooterBarProps } from './components/TuiFooterBar';
+export type {
+  FooterKeyItem,
+  TuiFooterBarProps,
+  TuiFooterMobileVariant,
+} from './components/TuiFooterBar';
 
 export { TuiGuardedButton } from './components/TuiGuardedButton';
 export type {

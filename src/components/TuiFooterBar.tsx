@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 
+export type TuiFooterMobileVariant = 'classic' | 'piano' | 'led';
+
 export interface FooterKeyItem {
   id: string;
-  hotkey: string;
+  hotkey?: string;
   label: string;
   active?: boolean;
   onClick: () => void;
@@ -12,6 +14,7 @@ export interface TuiFooterBarProps {
   items: FooterKeyItem[];
   actions?: FooterKeyItem[];
   mobileItems?: FooterKeyItem[];
+  mobileVariant?: TuiFooterMobileVariant;
   mobileAriaLabel?: string;
   right?: ReactNode;
   className?: string;
@@ -26,7 +29,7 @@ function renderKeyButton(item: FooterKeyItem) {
       data-active={item.active ? 'true' : 'false'}
       onClick={item.onClick}
     >
-      <span className="tui-fkey-badge">{item.hotkey}</span>
+      {item.hotkey && <span className="tui-fkey-badge">{item.hotkey}</span>}
       <span className="tui-fkey-label">{item.label}</span>
     </button>
   );
@@ -39,29 +42,63 @@ export function TuiFooterBar({
   items,
   actions,
   mobileItems,
+  mobileVariant = 'classic',
   mobileAriaLabel,
   right,
   className = '',
 }: TuiFooterBarProps) {
   const hasMobile = Boolean(mobileItems && mobileItems.length > 0);
   const hasActions = Boolean(actions && actions.length > 0);
+  const isDeckMobile = mobileVariant === 'piano' || mobileVariant === 'led';
 
   return (
     <>
       {hasMobile && (
-        <nav className="tui-mobile-nav" aria-label={mobileAriaLabel}>
-          {mobileItems!.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              data-active={tab.active ? 'true' : 'false'}
-              onClick={tab.onClick}
-              className="tui-mobile-tab"
-            >
-              <span className="tui-mobile-tab-key">{tab.hotkey}.</span>
-              <span className="tui-mobile-tab-label">{tab.label}</span>
-            </button>
-          ))}
+        <nav
+          className={
+            isDeckMobile
+              ? `tui-mobile-nav tui-deck tui-deck--${mobileVariant} tui-deck--md`
+              : 'tui-mobile-nav'
+          }
+          aria-label={mobileAriaLabel}
+        >
+          {mobileItems!.map((tab) => {
+            const active = Boolean(tab.active);
+            if (isDeckMobile) {
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  data-active={active ? 'true' : 'false'}
+                  onClick={tab.onClick}
+                  className="tui-deck-btn"
+                >
+                  {mobileVariant === 'led' && <span className="tui-deck-led" aria-hidden="true" />}
+                  <span className="tui-deck-content">
+                    {mobileVariant === 'piano' && (
+                      <span className="tui-deck-dot" aria-hidden="true">
+                        {active ? '●' : '○'}
+                      </span>
+                    )}
+                    {tab.hotkey && <span className="tui-deck-key">{tab.hotkey}</span>}
+                    <span className="tui-deck-label">{tab.label}</span>
+                  </span>
+                </button>
+              );
+            }
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                data-active={active ? 'true' : 'false'}
+                onClick={tab.onClick}
+                className="tui-mobile-tab"
+              >
+                {tab.hotkey && <span className="tui-mobile-tab-key">{tab.hotkey}.</span>}
+                <span className="tui-mobile-tab-label">{tab.label}</span>
+              </button>
+            );
+          })}
         </nav>
       )}
 

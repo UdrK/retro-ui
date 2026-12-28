@@ -2522,6 +2522,147 @@ body {
   white-space: nowrap;
 }
 
+/* ==========================================================================
+   TuiDeckSwitch — Interlocked mechanical / cassette-deck switch strip
+   ========================================================================== */
+
+.tui-deck {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  padding: 4px 6px 6px 6px;
+  background-color: var(--theme-bg);
+  border-top: 2px solid var(--theme-border-dim);
+  font-family: var(--theme-font-mono);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.tui-deck--led {
+  background-color: var(--theme-surface);
+  border-top-color: var(--theme-border);
+}
+
+.tui-deck--md.tui-deck--piano {
+  height: 40px;
+}
+
+.tui-deck--md.tui-deck--led {
+  height: 44px;
+}
+
+.tui-deck--sm.tui-deck--piano {
+  height: 32px;
+}
+
+.tui-deck--sm.tui-deck--led {
+  height: 36px;
+}
+
+.tui-deck-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--theme-border-dim);
+  border-bottom-width: 3px;
+  background-color: var(--theme-panel);
+  color: var(--theme-fg);
+  transition: transform 0.08s ease, background-color 0.08s ease, border-color 0.08s ease;
+}
+
+.tui-deck--piano .tui-deck-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.tui-deck--led .tui-deck-btn {
+  padding: 5px 6px 6px 6px;
+  justify-content: space-between;
+}
+
+.tui-deck-btn:hover:not(:disabled) {
+  border-color: var(--theme-border);
+  color: var(--theme-text-bright);
+}
+
+.tui-deck-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tui-deck-btn[data-active="true"] {
+  transform: translateY(2px);
+  border-color: var(--theme-accent);
+  border-bottom-width: 1px;
+  color: var(--theme-accent);
+  font-weight: 800;
+}
+
+.tui-deck--piano .tui-deck-btn[data-active="true"] {
+  background-color: var(--theme-active-bg);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+.tui-deck--led .tui-deck-btn[data-active="true"] {
+  background-color: var(--theme-bg);
+  border-color: var(--theme-border);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.tui-deck-led {
+  width: 68%;
+  height: 3px;
+  flex-shrink: 0;
+  background-color: var(--theme-border-dim);
+}
+
+.tui-deck-btn[data-active="true"] .tui-deck-led {
+  background-color: var(--theme-accent);
+  box-shadow: 0 0 6px var(--theme-accent);
+}
+
+.tui-deck-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tui-deck-dot {
+  color: var(--theme-muted);
+  flex-shrink: 0;
+}
+
+.tui-deck-btn[data-active="true"] .tui-deck-dot {
+  color: var(--theme-success);
+}
+
+.tui-deck-key {
+  opacity: 0.65;
+  font-size: 9px;
+  flex-shrink: 0;
+}
+
+.tui-deck-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tui-mobile-nav.tui-deck {
+  display: none;
+}
+
 @media (max-width: 767px) {
   .tui-topnav {
     padding: 4px 8px;
@@ -2532,7 +2673,8 @@ body {
     display: none;
   }
 
-  .tui-mobile-nav {
+  .tui-mobile-nav,
+  .tui-mobile-nav.tui-deck {
     display: flex;
   }
 }
