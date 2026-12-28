@@ -474,9 +474,36 @@ body {
   color: var(--theme-text-bright);
 }
 
-.tui-fkey-btn[data-active="true"] .tui-fkey-label {
+.tui-fkey-btn[data-active="true"] {
+  background-color: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  padding: 1px 6px 1px 4px;
+  font-weight: 800;
+}
+
+.tui-fkey-btn[data-active="true"]:hover {
+  color: var(--theme-accent-contrast);
+}
+
+.tui-fkey-btn[data-active="true"] .tui-fkey-badge {
+  background-color: var(--theme-accent-contrast);
   color: var(--theme-accent);
+}
+
+.tui-fkey-btn[data-active="true"] .tui-fkey-label {
+  color: var(--theme-accent-contrast);
+  font-weight: 800;
+}
+
+.tui-footer-sep {
+  color: var(--theme-border-dim);
   font-weight: 700;
+  padding: 0 2px;
+}
+
+.tui-footer-actions--dim .tui-fkey-btn:not([data-active="true"]) .tui-fkey-badge {
+  background-color: var(--theme-border-dim);
+  color: var(--theme-fg);
 }
 
 .tui-fkey-badge {

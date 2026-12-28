@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryFn } from '@storybook/react-vite';
-import { TuiFooterBar } from './TuiFooterBar';
+import { TuiFooterBar, type FooterKeyItem } from './TuiFooterBar';
 
 export default {
   title: 'Components/TuiFooterBar',
@@ -20,5 +20,29 @@ export const Default: StoryFn = () => {
       ]}
       right={<span style={{ color: 'var(--theme-muted)' }}>ACTIVE: {activeId.toUpperCase()}</span>}
     />
+  );
+};
+
+export const NavigationVsActions: StoryFn = () => {
+  const [activeTab, setActiveTab] = useState<'artists' | 'playlists' | 'config'>('artists');
+  const [queueOpen, setQueueOpen] = useState(false);
+  const [crtOn, setCrtOn] = useState(false);
+
+  const navItems: FooterKeyItem[] = [
+    { id: 'artists', hotkey: 'F2', label: 'Artists', active: activeTab === 'artists', onClick: () => setActiveTab('artists') },
+    { id: 'playlists', hotkey: 'F3', label: 'Plists', active: activeTab === 'playlists', onClick: () => setActiveTab('playlists') },
+    { id: 'config', hotkey: 'F4', label: 'Config', active: activeTab === 'config', onClick: () => setActiveTab('config') },
+  ];
+
+  const actionItems: FooterKeyItem[] = [
+    { id: 'help', hotkey: 'F1', label: 'Help', onClick: () => {} },
+    { id: 'play', hotkey: 'Space', label: 'Play/Pause', onClick: () => {} },
+    { id: 'search', hotkey: '/', label: 'Search', onClick: () => {} },
+    { id: 'queue', hotkey: 'Q', label: 'Queue', active: queueOpen, onClick: () => setQueueOpen((v) => !v) },
+    { id: 'crt', hotkey: 'C', label: `CRT: ${crtOn ? 'ON' : 'OFF'}`, active: crtOn, onClick: () => setCrtOn((v) => !v) },
+  ];
+
+  return (
+    <TuiFooterBar items={navItems} actions={actionItems} />
   );
 };
