@@ -75,11 +75,7 @@ export function TuiFooterBar({
                 >
                   {mobileVariant === 'led' && <span className="tui-deck-led" aria-hidden="true" />}
                   <span className="tui-deck-content">
-                    {mobileVariant === 'piano' && (
-                      <span className="tui-deck-dot" aria-hidden="true">
-                        {active ? '●' : '○'}
-                      </span>
-                    )}
+                    {mobileVariant === 'piano' && <span className="tui-deck-dot" aria-hidden="true" />}
                     {tab.hotkey && <span className="tui-deck-key">{tab.hotkey}</span>}
                     <span className="tui-deck-label">{tab.label}</span>
                   </span>

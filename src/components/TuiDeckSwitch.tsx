@@ -52,11 +52,7 @@ export function TuiDeckSwitch({
           >
             {variant === 'led' && <span className="tui-deck-led" aria-hidden="true" />}
             <span className="tui-deck-content">
-              {variant === 'piano' && (
-                <span className="tui-deck-dot" aria-hidden="true">
-                  {active ? '●' : '○'}
-                </span>
-              )}
+              {variant === 'piano' && <span className="tui-deck-dot" aria-hidden="true" />}
               {item.hotkey && <span className="tui-deck-key">{item.hotkey}</span>}
               <span className="tui-deck-label">{item.label}</span>
             </span>
